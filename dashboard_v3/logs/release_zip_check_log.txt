@@ -1,0 +1,7 @@
+== zip check 2026-11-29T17:24:44Z: unzipped ReGenATE_Dashboard_V3_Release.zip, venv from clean install
+== unit
+..........                                                               [100%]
+82 passed, 13 deselected in 58.86s
+== e2e
+.............                                                            [100%]
+13 passed in 126.37s (0:02:06)
