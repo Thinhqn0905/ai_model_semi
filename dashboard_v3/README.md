@@ -68,3 +68,8 @@ runtime/                    writable (audit_log.csv); not shipped
 - `data_dictionary.md`
 - `golden_checks.csv`
 - `input_manifest.csv`
+
+## Desktop launcher (Windows)
+`ReGenATE_Dashboard.exe` is a small launcher, not a self-contained bundle. It starts `python -m streamlit run app.py` with the installed Python (requirements must be installed), opens the browser, and stops the server when its window is closed.
+Build it with:
+`python -m PyInstaller --onefile --console --name ReGenATE_Dashboard --distpath . scripts/launcher.py`
