@@ -1,19 +1,29 @@
-# Contribution decomposition ? D016
+﻿# Contribution decomposition
 
-All intervals are paired 95% confidence intervals. Positive values mean reduction. DS06 is SIM_DATA_PROFILE: measured DS05 battery cycles, assumed station scaling and operating windows; site performance NOT_VERIFIED. Comparisons have different subsets, information, objectives and electrical conditions and must not be added. Even where a paired interval is reported, changes in planning or tardiness prevent a pure causal attribution. Independent raw reconciliation is NOT_VERIFIED (`reports/run3/metric_audit_v3.md`).
+These blocks describe overlapping comparisons and must never be added. DS06 uses measured DS05 battery-cycle shapes with assumed station scaling and operating windows: SIM_DATA_PROFILE, not site evidence. Paired comparisons use the same instance IDs; full profile, electrical-condition and production matching remains NOT_VERIFIED. Positive differences mean the second method is lower; TT_h differences show production comparability is incomplete. Source: `runs/r7_claims/ladder.csv`, derived from `dashboard_v3/data/runs/run4_v2_e1_peak100/results.csv`; n=100 instances, paired bootstrap 95% CI. Historical report CIs may differ because bootstrap draws differ.
 
-| Contribution | Value and boundary | Interpretation and report |
-|---|---|---|
-| Hardware B0 ? B1 | 57.49 kWh [55.61, 59.41]; SIM_DATA_PROFILE | Regenerative hardware; not software benefit (`reports/ai/ai_exp12_ds06.md`). |
-| Topology B1p-OPT ? B2 | Paired difference and CI NOT_VERIFIED; SIM_DATA_PROFILE | Different scheduling also changes; no isolated topology effect (`reports/ai/ai_exp12_ds06.md`, `reports/run3/metric_audit_v3.md`). |
-| Topology B1p-OPT ? B3 | Paired difference and CI NOT_VERIFIED; SIM_DATA_PROFILE | Includes topology and scheduling differences (`reports/ai/ai_exp12_ds06.md`, `reports/run3/metric_audit_v3.md`). |
-| Conventional scheduling B2 ? B3 | 0.218 kWh [0.189, 0.248]; SIM_DATA_PROFILE | Static scheduling comparison; tardiness and configuration matching require scrutiny (`reports/ai/ai_exp12_ds06.md`, `reports/run3/metric_audit_v3.md`). |
-| Rolling B3 ? P0 | 0.018 kWh [0.009, 0.028]; SIM_DATA_PROFILE | Rolling comparison; not an isolated causal effect (`reports/ai/ai_exp12_ds06.md`, `reports/run3/metric_audit_v3.md`). |
-| Peak/E1 P0 ? P0-E1-Peak | Billed-demand reduction 0.52 kW [0.08, 0.96]; SIM_DATA_PROFILE cell + MEASURED DS07 facility, unsynchronised counterfactual | TNB peak-period scenario; E1 and peak jointly change, so not an isolated peak effect; factory-clustered 95% CI; interval alignment NOT_VERIFIED (`reports/run4/facility_billing.md`). |
-| AI energy P0 ? P5s | -0.004 kWh [-0.010, 0.004]; SIM_DATA_PROFILE | Best mean among listed Run 2?3 learned variants; CI crosses zero, no demonstrated gain (`reports/run3/ai_run3.md`, `reports/ai/ai_exp12_ds06.md`). |
-| AI production P0 ? P-ETA-S | Tardiness reduction 0.0054 h [0.0000, 0.0158]; SIM_DATA_PROFILE | CI touches zero; energy worsens by 0.0274 kWh [0.0123, 0.0437]; not adopted (`reports/run4/ai_production_planning.md`). |
-| Facility billing B2 ? P0-E1-Peak | MD increment reduction 1.73 kW [0.73, 2.68]; SIM_DATA_PROFILE cell + MEASURED DS07 facility, unsynchronised counterfactual | TNB peak-period scenario; tariff factory-clustered 95% CI; interval alignment NOT_VERIFIED (`reports/run4/facility_billing.md`). |
+## Hardware regeneration
 
-The 11.6% shared-link result is topology **plus optimisation**, not AI or software-only: B1p-OPT ? ORACLE is 1.094 kWh [1.037, 1.148], SIM_DATA_PROFILE (`reports/run3/root_cause_analysis.md`). The primary KPI is incremental grid kWh at M0 against B1, with matched instances, profiles, bus limits and tardiness; site outcome NOT_VERIFIED (`reports/run3/mentor_compliance_audit.md`).
+B0 -> B1: 57.49 kWh [55.61, 59.41] per instance, SIM_DATA_PROFILE; n and raw run binding NOT_VERIFIED in `reports/ai/ai_exp12_ds06.md` as indexed by `reports/run4/claims_index.md`. This is regenerative hardware, not a software increment.
 
-D017 stops station-level AI scheduling and anomaly-detection experiments after their negative results; facility billing AI remains conditional on a successful perfect-background P0-BILL extension. Both that extension and AI-BILL are PENDING. Boundary: SIM_DATA_PROFILE + MEASURED unsynchronised counterfactual; sources `docs/decisions.md` D017, `reports/run4/facility_billing.md`.
+## Shared DC topology
+
+B1 -> B2 (FIFO): 2.917 kWh [2.791, 3.046], 0.882 kW [0.697, 1.100]; TT_h difference 0.000 h [0.000, 0.000]. B1 -> B1p-OPT (in-rack optimization): 2.078 kWh [1.980, 2.178]. B1p-OPT -> P0: 0.999 kWh [0.941, 1.057], TT_h difference -0.041 h [-0.076, -0.013]. Topology and scheduling changes are entangled; an isolated topology effect is NOT_VERIFIED.
+
+## Scheduling on shared DC
+
+B2 -> P0: 0.160 kWh [0.081, 0.227], 3.663 kW [2.934, 4.374]; TT_h difference -0.041 h [-0.076, -0.013]. The latter means P0 has higher mean tardiness; this is not an equal-production causal estimate. B1 -> P0: 3.077 kWh [2.970, 3.185], 4.545 kW [3.742, 5.317]; same TT_h difference. This includes topology and optimization, not software alone.
+
+Facility billed maximum-demand increment, B2 -> P0, 10 cells: General 15.12 kW [11.48, 18.12]; ToU 12.26 kW [9.14, 15.02]; n=70 facility-months, factory-clustered 95% CI. Boundary: SIM_DATA_PROFILE cell + MEASURED DS07 facility, unsynchronised counterfactual. Source: `reports/final/Run4_Final_Evaluation_Report.md`, section 10; `MyDrive/semiexpo/ai_runs/run4/fac_gen_10cells` and `MyDrive/semiexpo/ai_runs/run4/fac_tou_10cells`. Site billing impact and interval alignment NOT_VERIFIED.
+
+D022, B2 -> P0, same 50 archived schedules, DERIVED from SIM_DATA_PROFILE, paired 95% CI: 15-minute conserving energy 0.166 kWh [0.089, 0.228], peak 3.366 kW [2.422, 4.332]; 1-minute energy -0.173 kWh [-0.492, 0.076], peak 1.796 kW [0.889, 2.655]. Source: `reports/run4/d022_resolution.md`, `runs/r7_d022/summary.csv`. Peak / billed-demand reduction is the primary software value; incremental kWh on shared DC is not established. Facility billed demand remains an unsynchronised counterfactual and has not been revalidated under D022.
+
+Production cost of coordination: P0 minus B2 tardiness +0.041 h [0.013, 0.076], makespan +0.345 h [0.265, 0.425], n=100, SIM_DATA_PROFILE, `runs/r7_site/parity.csv`; FPY TO_BE_VALIDATED. Archived 15-minute scoring: P0 99/100 violation-free; conserving 15-minute AFE short 0/50 versus 12/50 at 1 minute. Realised P0 step reaches 17.45 kW versus the 10 kW planning cap (n=50); DERIVED from SIM_DATA_PROFILE, `reports/run4/d022_resolution.md`. Planning limits are not realised protection; independent hardware protection mandatory.
+
+FIN-B payback of 1.2 years for 10 cells is optimistic and conditional on known CAPEX only, n=10 factory clusters, DERIVED from SIM_DATA_PROFILE + unsynchronised MEASURED DS07. Installation, integration, requalification and support are missing; site applicability NOT_VERIFIED. Source: `reports/run4/roi_conditions.md`.
+
+## AI and perfect information
+
+P0 -> ORACLE: 0.093 kWh [0.076, 0.110], 1.523 kW [1.072, 1.988], TT_h difference 0.041 h [0.013, 0.076]; n=100, SIM_DATA_PROFILE, `runs/r7_claims/ladder.csv`. Perfect-duration information is an optimistic diagnostic upper bound, not a demonstrated AI gain; production differs.
+
+P0 -> P5s: -0.004 kWh [-0.010, 0.004], n=100, SIM_DATA_PROFILE; no demonstrated energy gain. AI-BILL P0-E1-Peak -> AI: -0.84 kW [-2.70, 1.31], n=12 facility-months, SIM_DATA_PROFILE cell + MEASURED DS07 unsynchronised counterfactual; no demonstrated gain. Sources: `reports/final/Run4_Final_Evaluation_Report.md` sections 4-5, `MyDrive/semiexpo/ai_runs/run3/v2_p5/results.csv`, `MyDrive/semiexpo/ai_runs/run4/fac_aibill_*/facility_md.csv`. D017 station scheduling AI and D020 AI-BILL are NO-GO; ETA remains advisory.

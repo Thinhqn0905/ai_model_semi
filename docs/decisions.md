@@ -161,3 +161,20 @@ FIFO is used only when that MILP is infeasible and is then recorded as `initial_
 (plan 18 kW, score 20 kW) to absorb recipe-vs-actual profile deviation (verification: ai_runs/run4/v2_safe_p0). AI-BILL metrics-export bug
 (duplicate 'hist' column) fixed without retraining (--reuse); AI-BILL NO-GO (D020) unchanged. Release = reproducible code + data registry +
 dashboard demo + figures + presentation (md) + Q&A + mentor data request. Simulation acceptance and industrial site acceptance reported separately.
+
+## D022 (lead, 2026-12-01) — Energy-conserving binning; resolution sensitivity; mentor-aligned claims
+Bug: `bench_v2._bin` counted the last partial 15-min bin of every job as a full bin, inflating rendered energy by about 6-8 %. Fixed by
+dividing by the full bin width (energy conserved; regression test tests/test_bench_v2_bin.py). Archived Run 4 schedules (run4_v2_e1_peak_b,
+seeds 50-99, n=50) re-scored without re-optimisation (reports/run4/d022_resolution.md):
+- B2->P0 energy is not robust: 0.166 kWh [0.089, 0.228] at 15-min conserving, -0.173 [-0.492, 0.076] at 1 min.
+- B2->P0 peak reduction holds: 3.37 kW at 15 min, 1.80 kW [0.89, 2.66] at 1 min.
+- P0 AFE shortfall is 0/50 at 15 min and 12/50 at 1 min. The 10 kW step cap is a planning constraint only.
+Claims therefore change: the primary software value is peak / billed-demand reduction; incremental kWh on shared DC is not established.
+AI stays advisory (ETA). Independent hardware protection is mandatory.
+Corrected wording:
+- B2 violations: 13 steps in 9 instances.
+- s53 was fifo_unscreened in the n=100 campaign.
+- s62: 21.04 kW DC demand against the 20 kW DC AFE cap.
+Archived n=100 numbers remain as the 15-min padded record.
+Full re-optimisation with corrected profiles (all 100 seeds) needs Colab and is not done (freeze).
+Boundary: DERIVED from SIM_DATA_PROFILE.

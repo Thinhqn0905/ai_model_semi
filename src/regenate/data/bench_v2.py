@@ -53,11 +53,12 @@ def make_instance(cyc, arrs, seed, n_jobs=10, n_stations=8, split="test", module
 
 
 def _bin(a, step):
-    """Average a 1-min array into bins of `step` samples (last partial bin padded with its own mean)."""
+    """Average a 1-min array into bins of `step` samples, zero-padding the final bin."""
     n = int(np.ceil(len(a) / step))
     out = np.zeros(n)
     for i in range(n):
-        out[i] = a[i * step:(i + 1) * step].mean()
+        # Divide by the full bin width to conserve energy in the final partial bin.
+        out[i] = a[i * step:(i + 1) * step].sum() / step
     return out
 
 
