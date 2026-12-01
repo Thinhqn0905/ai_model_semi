@@ -9,7 +9,7 @@ ReGenATE — Intelligent Energy Coordination for Regenerative Test Cells. This i
 
 **OFFLINE SIMULATION / REPLAY ONLY.** The app is not connected to any factory, PLC, MES or ATE. "Approve" writes a simulated audit record and sends no command. Nothing here is certified safe, and no savings are guaranteed; see `known_limitations.md`.
 
-## In the repository (branch `dashboard-v3`)
+## In the repository
 `data/` (177 MB of allowlisted inputs) and the `src/` copy are not committed. The app uses the repo backend `../src`.
 Before running, copy `data/` from `ReGenATE_Dashboard_V3_Release.zip` into `dashboard_v3/data/`, or set `REGENATE_V3_DATA` to that folder.
 The sha256 of every data file is listed in `input_manifest.csv`.
