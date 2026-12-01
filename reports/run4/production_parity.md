@@ -20,3 +20,16 @@ All 500 method-instance rows completed their specified jobs (SIM_DATA_PROFILE; s
 P0 has higher mean tardiness than the one-shot methods; rolling P0 does not know true durations. This is the simulated production cost of coordination. Tardiness, makespan and completion here are SIMULATED, not production parity established at a site. FPY, test integrity, cycle time on real equipment and delivery are **TO_BE_VALIDATED** and not modelled. The scheduler does not change recipes, speeds or durations; its decisions are eligible start times and stations within approved windows. At 1-min re-scoring of the same schedules, AFE demand is unmet in 22/100 P0 and 49/100 B2 instances (`runs/r7_d022_n100/summary.md`): planning limits are not realised protection, and independent hardware protection is mandatory. See `reports/run3/e1_electrical_constraints.md` and `reports/run4/d022_resolution.md`.
 
 Superseded (archived Run 4, padded binning, no planning margin): P0 tardiness +0.041 h [0.013, 0.076], makespan +0.345 h; B2 13 violation steps in 9 instances; P0 1 step in 1 instance.
+
+## Test-condition integrity (proxy for FPY; FPY itself TO_BE_VALIDATED)
+
+FPY needs lot-level pass/fail results from real equipment; none exist in this project, so FPY is not computed. What simulation can show is whether scheduling changes the test conditions. Source: `PYTHONPATH=src python scripts/test_condition_integrity.py` -> `runs/r7_fpy/recipe_check.csv`, `runs/r7_fpy/bus_check.csv`, schedules `runs/r7_d022_n100/schedules.parquet`, n=100. Boundary SIM_DATA_PROFILE; bus twin parameters ASSUMED (`bus_twin.TwinParams`: 380-420 V window, 20 kW AFE, 80 A link), screened at the 15-min planning grid with fine-step windows at slot boundaries.
+
+| Check | B2 | P0 |
+|---|---|---|
+| Recipe invariance: every job keeps its measured trace and duration, starts after release, ends by deadline, one station, no overlap | 100/100 | 100/100 (also B1, B1p-OPT, ORACLE 100/100) |
+| DC bus twin approved (no under/over-voltage, over-current, link overload) | 95/100 (5 fail: undervoltage, 4 with overcurrent / bus collapse) | **100/100** |
+| Bus voltage range over all instances | collapse in failing cases; 403-416 V max | 388.7-409.1 V |
+| Peak link current | > 80 A in failing cases | 63.2 A max (limit 80 A) |
+
+Reading: the scheduler only moves start times and stations; the test recipe and its power trace are unchanged by construction (check 1). On the shared DC bus, P0 keeps the modelled voltage inside the tolerance window in all 100 instances, while FIFO on the same bus (B2) fails in 5, the same 5 instances that record ledger violations. This supports "P0 does not degrade modelled test conditions"; it does not establish FPY, real power quality (ripple, transients below the twin's resolution), or thermal effects. FPY and test integrity remain TO_BE_VALIDATED in a controlled pilot (`reports/run4/shadow_mode_protocol.md`).
