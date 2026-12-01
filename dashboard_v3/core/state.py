@@ -5,7 +5,7 @@ CELLS = (1, 3, 5, 10)
 RULES = {'general': 'MV General (whole-month 30-min MD)', 'tou': 'MV ToU (peak-window 30-min MD)'}
 TARIFF_OF_RULE = {'general': 'TAR01_MY_TNB_RP4_MV_general', 'tou': 'TAR01_MY_TNB_RP4_MV_TOU'}
 COMPARATORS = ('B2', 'B1', 'B1p-OPT')     # baseline the KPIs are measured against; FIN-B default = B2
-DEFAULTS = dict(campaign='run4_v2_e1_peak_b', instance='v2_test_n10_s50', comparator='B2', policy='P0', cells=10, rule='general',
+DEFAULTS = dict(campaign='d022_n100', instance='v2_test_n10_s50', comparator='B2', policy='P0', cells=10, rule='general',
                 fx='0.21')
 
 

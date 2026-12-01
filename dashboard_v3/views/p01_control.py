@@ -33,7 +33,7 @@ def _flow(method):
 
 def render():
     s = state.sel()
-    st.markdown(f'**Scenario** — {state.scenario_text()}  \nKPIs below use the Run 4 default-engine campaign (n=100 paired DS06 workloads) '
+    st.markdown(f'**Scenario** — {state.scenario_text()}  \nKPIs below use the D022 campaign (n=100 paired DS06 workloads) '
                 'for the cell, and the facility/finance campaigns for the selected cells and tariff rule. Change the sidebar to update them.')
     k = {x['key']: x for x in ov.kpis(s)}
 
@@ -65,10 +65,7 @@ def render():
         col.plotly_chart(fig, width='stretch', key=f'flow_{m}_{col is c1}')
         col.caption(f'M0 grid import {g.import_kwh:.2f} kWh, export {g.export_kwh:.2f} kWh per instance · {SIM_DATA}')
     ui.show_chip('warn', 'Resolution limitation')
-    st.caption('Archived values are scored on the 15-minute campaign grid. Re-scoring the same schedules at the native 1-minute DS05 '
-               'resolution (DERIVED, 50 workloads, data/derived/resolution_check.csv) lowers in-station reuse from 13.67 to 0.41 kWh per '
-               'instance: most of the "in-station reuse" flow is an averaging artifact. Frozen campaign numbers are kept; see '
-               'Energy Management → ladder → resolution sensitivity and known_limitations.md.')
+    st.caption('D022 uses energy-conserving binning. See Energy Management for the 1-minute sensitivity (DERIVED).')
 
     st.subheader('Demo shortcuts')
     cols = st.columns(len(SHORTCUTS))

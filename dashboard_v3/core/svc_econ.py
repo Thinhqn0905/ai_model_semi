@@ -54,6 +54,7 @@ def md_reduction(rule, cells, base='B2', method=TARGET):
 
 def monthly(rule, fx, voltage, cells, facility=None):
     m = data.finance(rule, fx, 'monthly')
+    if m is None: return pd.DataFrame()
     m = m[(m.option == 'FIN-B') & (m.tariff == TARIFF[(rule, voltage)]) & (m.n_cells == cells)]
     return m[m.facility == facility] if facility else m
 
@@ -66,6 +67,7 @@ def clustered(rule, fx, voltage, cells, option='FIN-B'):
 
 def per_factory(rule, fx, voltage, cells):
     s = data.finance(rule, fx, 'facility_summary')
+    if s is None: return pd.DataFrame(columns=['annual_gross_local', 'facility'])
     return s[(s.option == 'FIN-B') & (s.tariff == TARIFF[(rule, voltage)]) & (s.n_cells == cells)]
 
 

@@ -78,21 +78,22 @@ def sizing_table():
     return m[['afe_kw', 'bus_kw', 'method', 'n', 'solved', 'viol', 'peak_kw', 'twin approval', 'kinds']]
 
 
-RES_CSV = paths.DATA / 'derived' / 'resolution_check.csv'   # lead's DERIVED check (50 workloads x methods x {15min, 1min})
+RES_CSV = paths.campaign_dir('d022_n100') / 'rescore_1min.csv'
 
 
 def resolution_summary():
-    """Per method and render resolution: instances with AFE shortfall, unmet kWh, mean peak. None if the file is absent."""
-    if not RES_CSV.exists():
-        return None
+    if not RES_CSV.exists(): return None
     d = pd.read_csv(RES_CSV)
-    g = d.groupby(['m', 'res']).agg(n=('i', 'nunique'), instances_with_shortfall=('afe_steps', lambda s: int((s > 0).sum())),
-                                     shortfall_kwh_total=('short', 'sum'), mean_peak_kw=('peak', 'mean'))
-    return g.reset_index().rename(columns={'m': 'method', 'res': 'render resolution'})
+    one = d.groupby('m').agg(n=('i', 'nunique'), instances_with_shortfall=('short', lambda s: int((s > 1e-9).sum())), shortfall_kwh_total=('short', 'sum'), mean_peak_kw=('peak', 'mean')).reset_index().rename(columns={'m': 'method'})
+    one['render resolution'] = '1min'
+    r = data.results('d022_n100')
+    fifteen = r.groupby('method').agg(n=('instance_id', 'nunique'), instances_with_shortfall=('violations', lambda s: int((s > 0).sum())), mean_peak_kw=('peak_import_kw', 'mean')).reset_index()
+    fifteen['render resolution'] = '15min'
+    return pd.concat([one, fifteen], ignore_index=True)
 
 
 @lru_cache(maxsize=32)
-def screen_1min(instance_id, method, cid='run4_v2_e1_peak_b'):
+def screen_1min(instance_id, method, cid='d022_n100'):
     """Same archived schedule re-rendered at the native DS05 1-min step (backend render_traces + ledger, E1 params).
     Returns {15min: {...}, 1min: {...}} or None when no schedule is archived."""
     from regenate.data.bench_v2 import render_traces

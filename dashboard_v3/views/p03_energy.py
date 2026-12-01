@@ -101,7 +101,7 @@ def render():
 
     with tabs[2]:
         lad = se.ladder()
-        st.caption(f'Campaign {se.LADDER_CID}: 100 paired DS06 instances, Run 4 default engine (E1 limits). Means per instance.')
+        st.caption(f'Campaign {se.LADDER_CID}: 100 paired DS06 instances, D022 energy-conserving binning and D021 planning margin (E1 limits). Means per instance.')
         fig = go.Figure(go.Bar(x=list(lad.index), y=lad.net_kwh, hovertext=[ui.METHOD_LABEL.get(m, m) for m in lad.index],
                                marker_color=[ui.METHOD_COLORS.get(m) for m in lad.index], text=lad.net_kwh.round(2), textposition='outside',
                                cliponaxis=False))
@@ -116,7 +116,7 @@ def render():
         st.dataframe(show, width='stretch')
         st.caption('Means over n = 100 paired instances. B1 = regen-to-AC FIFO, B1p-OPT = in-rack reuse optimised, B2 = shared DC FIFO, '
                    'P0 = P0-E1-Peak (ReGenATE), ORACLE = perfect foresight (not deployable). Violations are counted as violating STEPS '
-                   'and as INSTANCES separately (B2: 13 steps in 9 of 100 instances). Matching ratio = Σ direct reuse / Σ recoverable.')
+                   'and as INSTANCES separately (see table). Matching ratio = Σ direct reuse / Σ recoverable.')
 
         st.subheader('What each layer adds (paired, 95 % bootstrap CI)')
         dec = se.paired_rows(se.DECOMPOSITION)
@@ -146,40 +146,14 @@ def render():
 
 
 def _resolution_section():
-    with st.expander('Resolution sensitivity — DERIVED lead check (limitation of the archived 15-min scoring)', expanded=True):
+    with st.expander('Resolution sensitivity (DERIVED)', expanded=True):
         d = se.resolution_check()
         if d is None:
-            st.info(na('data/derived/resolution_check.csv not available'))
+            st.info(na('D022 1-min rescore unavailable'))
             return
         means, pairs = se.resolution_summary(d)
-        n = d.i.nunique()
-        st.markdown(f'The **same archived schedules** ({n} workloads, campaign {se.CID}) were re-rendered with the backend\'s own '
-                    '`render_traces` at **1-min** (native DS05 resolution) instead of the **15-min** grid used to score every '
-                    'archived campaign. Archived KPIs elsewhere on this page are unchanged.')
-        cols = st.columns(4)
-        r = pairs.set_index(['resolution', 'step'])
-        for c, (res, step) in zip(cols, [('15min', 'B2 → P0'), ('1min', 'B2 → P0'), ('15min', 'B1 → P0'), ('1min', 'B1 → P0')]):
-            if (res, step) in r.index:
-                x = r.loc[(res, step)]
-                ui.kpi(c, f'{step} net energy @ {res}', x['mean'], 'kWh saved', step.split(' ')[0],
-                       f'95 % CI [{x.lo:.3f}, {x.hi:.3f}] · {int(x.wins)}/{int(x.n)} wins', DERIVED)
-        fig = make_subplots(rows=1, cols=3, subplot_titles=('Net M0 kWh / instance', 'Peak import kW', 'In-station self-use kWh'))
-        for k, col in enumerate(('net', 'peak', 'self'), start=1):
-            for res, colr in (('15min', '#8A94A6'), ('1min', '#0F2233')):
-                fig.add_bar(x=means.index, y=means[(col, res)], name=res, marker_color=colr, showlegend=(k == 1), row=1, col=k)
-        fig.update_layout(height=320, barmode='group', **ui.PLOT)
-        st.plotly_chart(fig, width='stretch')
-        tbl = means.copy()
-        tbl.columns = [f'{a} @ {b}' for a, b in tbl.columns]
-        tbl = tbl.rename(columns=lambda c: c.replace('net', 'net kWh').replace('peak', 'peak kW').replace('self', 'self-use kWh')
-                         .replace('afe_steps', 'AFE-shortfall steps'))
-        st.dataframe(tbl.round(3), width='stretch')
-        st.markdown(
-            '**Reading (inference, not a new result):** at 15 min a bin can mix charging and discharging minutes of the same '
-            'station, so the ledger nets them as "in-rack self-use" (13.67 → 0.41 kWh/instance at 1 min). Much of the '
-            'archived in-rack reuse is therefore an averaging artifact, peaks are understated, and AFE-shortfall steps appear at '
-            '1 min (counted in 1-min steps, not comparable to 15-min steps). The ReGenATE software increment B2 → P0 is not robust '
-            'to resolution: positive at 15 min, negative with a CI including zero at 1 min. The schedules were optimised on the '
-            '15-min grid; a 1-min-optimised plan was not run (research freeze), so this bounds the scoring, not the optimiser.')
-        st.caption(f'Source: data/derived/resolution_check.csv (lead, DERIVED; SIM_DATA_PROFILE inputs). n = {n} paired workloads; '
-                   'paired 95 % bootstrap CI, 10 000 resamples, seed 0.')
+        st.caption('Same D022 schedules, 100 matched DS05 workloads; 15-min campaign scoring and 1-min re-score. SIM_DATA_PROFILE / DERIVED.')
+        st.dataframe(pairs.round(3), hide_index=True, width='stretch')
+        st.dataframe(means.round(3), width='stretch')
+        st.warning('At 1 min, B2 ? P0 energy savings are not established: the confidence interval includes zero. Peak reduction remains robust. Unmet AFE demand is not imported energy; planning limits are not realised protection.')
+        st.caption('Source: data/runs/d022_n100/rescore_1min.csv and results.csv; paired bootstrap 95% CI.')

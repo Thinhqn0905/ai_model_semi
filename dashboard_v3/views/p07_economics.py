@@ -164,6 +164,7 @@ def _multicell_tab(s, voltage):
     one = df[(df.rule == s['rule']) & (df.cells == 1)]['mean'].iloc[0]
     fig.add_trace(go.Scatter(x=list(state.CELLS), y=[one * c for c in state.CELLS], mode='lines', name='1-cell × N (NOT used)',
                              line=dict(dash='dash', color='#999')))
+    st.caption('D022: cells are scheduled independently; ToU gains need not scale linearly (SIM_DATA_PROFILE + unsynchronised MEASURED; DERIVED).')
     fig.update_layout(**ui.PLOT, height=340, title='Billed MD reduction B2 → P0-E1-Peak vs cells (simulated n-cell campaigns, factory-clustered 95% CI)',
                       xaxis_title='cells behind one meter', yaxis_title='kW', xaxis=dict(tickvals=list(state.CELLS)))
     st.plotly_chart(fig, width="stretch")
@@ -241,6 +242,7 @@ def _finance_tab(s, voltage):
     f1.update_layout(**ui.PLOT, height=230, title=f'Where the benefit comes from: {share:.0%} billed demand', xaxis_title='MYR/yr')
     a.plotly_chart(f1, width="stretch")
     pf = se.per_factory(s['rule'], s['fx'], voltage, s['cells']).sort_values('annual_gross_local')
+    if pf.empty: b.info('N/A ? D022 per-factory finance rows were not packaged.')
     vals = pf.annual_gross_local * fx * real - opex
     f2 = go.Figure(go.Bar(x=vals, y=pf.facility, orientation='h', marker_color=np.where(vals > 0, ui.COLORS['ok'], ui.COLORS['reject'])))
     f2.update_layout(**ui.PLOT, height=300, title='Net benefit per DS07 factory (USD/yr)', xaxis_title='USD/yr')
@@ -332,3 +334,5 @@ def render():
         _wpec_tab(s)
     with tabs[3]:
         _finance_tab(s, voltage)
+
+# D022 facility results use independently scheduled cells; ToU gains need not scale linearly.

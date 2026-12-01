@@ -23,6 +23,7 @@ MANIFEST = APP / 'config' / 'demo_manifest.json'
 
 # campaign id -> folder (relative to RUNS). Only these are ever read as campaigns.
 CAMPAIGNS = {
+    'd022_n100': 'd022_n100',
     'run4_v2_e1_peak100': 'run4_v2_e1_peak100',      # n=100 B1/B2/B1p-OPT/ORACLE/P0, default engine (no schedules)
     'run4_v2_e1_peak_b': 'run4_v2_e1_peak_b',        # seeds 50-99 with schedules
     'run3_v2_e1_peak': 'run3_v2_e1_peak',            # seeds 0-49
@@ -32,13 +33,8 @@ CAMPAIGNS = {
 PIPELINE_DEMO = RUNS / 'run3' / 'demo' / 'v2_test_n10_s0'
 
 # billed-demand campaigns per (rule, cells); rule 'general' = whole-month 30-min MD, 'tou' = peak-window 30-min MD
-FACILITY = {
-    ('general', 1): 'run4/fac_grid', ('general', 3): 'run4/fac_gen_3cells',
-    ('general', 5): 'run4/fac_gen_5cells', ('general', 10): 'run4/fac_gen_10cells',
-    ('tou', 1): 'run4/fac_grid_tnb', ('tou', 3): 'run4/fac_grid_tnb_3cells',
-    ('tou', 5): 'run4/fac_tou_5cells', ('tou', 10): 'run4/fac_tou_10cells',
-}
-FINANCE = {(rule, fx): f'run4/fin_fac_{"gen" if rule == "general" else "tou"}_fx{fx}' for rule in ('general', 'tou') for fx in ('0.21', '0.24')}
+FACILITY = {(rule, cells): f'd022_n100/fac_{"gen" if rule == "general" else "tou"}_{cells}cells' for rule in ('general', 'tou') for cells in (1, 3, 5, 10)}
+FINANCE = {(rule, fx): f'd022_n100/fin_fac_{"gen" if rule == "general" else "tou"}_fx{fx}' for rule in ('general', 'tou') for fx in ('0.21', '0.24')}
 
 
 def campaign_dir(cid):

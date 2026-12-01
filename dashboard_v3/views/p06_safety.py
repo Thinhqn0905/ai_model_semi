@@ -28,7 +28,7 @@ def _case_picker():
     if case == CUR:
         method = st.radio('Schedule', ['P0', s['comparator']], key='p06_method', horizontal=True,
                           format_func=lambda m: ui.METHOD_LABEL.get(m, m))
-        return 'run4_v2_e1_peak_b', s['instance'], method
+        return s['campaign'], s['instance'], method
     return svc_safety.CASES[case]
 
 
@@ -95,21 +95,13 @@ def _case(cid, inst, method):
 def _resolution():
     st.subheader('Resolution sensitivity — DERIVED check, archived results unchanged')
     ui.show_chip('warn', "E1 compliance is demonstrated only at the campaign's 15-min resolution")
-    st.caption('The archived campaign renders every schedule on 15-min slots, so power is averaged over 15 min before the E1 checks. '
-               'Here the SAME archived schedules are re-rendered with the backend `render_traces` at the native DS05 1-min step, '
-               'with the same ledger and E1 limits. Nothing is re-optimised; the archived 99/100 stays the archived result.')
+    st.caption('D022: same schedules re-scored at native DS05 1-minute resolution (DERIVED / SIM_DATA_PROFILE). Planning limits are not realised protection. Unmet AFE demand is not imported energy.')
     t = svc_safety.resolution_summary()
     if t is None:
-        st.info(f'N/A — derived file {svc_safety.RES_CSV.name} not available in this package.')
+        st.info('N/A ? D022 rescore unavailable')
     else:
-        piv = t.pivot_table(index='method', columns='render resolution',
-                            values=['instances_with_shortfall', 'shortfall_kwh_total', 'mean_peak_kw'])
-        piv.columns = [f'{a} · {b}' for a, b in piv.columns]
-        st.dataframe(piv.loc[[m for m in ('P0', 'B2', 'ORACLE') if m in piv.index]].round(2), width='stretch')
-        st.caption(f'{int(t.n.max())} workloads of run4_v2_e1_peak_b (seeds 50–99), DERIVED from archived schedules. Inference: 15-min '
-                   'averaging hides intra-slot peaks, so the "99/100 violation-free" claim does not hold at 1-min resolution — this '
-                   'strengthens the requirement for independent hardware protection (AFE current limit, station derating). '
-                   'Unmet AFE demand is not imported energy, so 1-min net-kWh values are not comparable between methods with shortfall.')
+        st.dataframe(t.round(3), hide_index=True, width='stretch')
+        st.caption('15-minute counts include all scored violations; 1-minute counts are AFE shortfall instances. Independent hardware protection remains required.')
     s = state.sel()
     st.markdown(f'**Selected workload {s["instance"]}: same schedule at 15-min vs 1-min** (computed now, DERIVED)')
     rows = []

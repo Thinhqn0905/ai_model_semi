@@ -1,19 +1,23 @@
 check_id,scenario,campaign,calculation_type,input_source,expected,tolerance,unit,evidence,observed,status
-G-SCH-1,"B1 -> P0-E1-Peak energy, n=100 pairs",run4_v2_e1_peak100,paired mean (B1 - P0) net_kwh,data/runs/run4_v2_e1_peak100/results.csv,3.077,0.001,kWh/instance,SIM_DATA_PROFILE,3.077021730678496,PASS
-G-SCH-2,"B1 -> P0-E1-Peak peak, n=100",run4_v2_e1_peak100,paired mean (B1 - P0) peak_import_kw,same,4.54,0.005,kW,SIM_DATA_PROFILE,4.544744655085699,PASS
-G-SCH-3,"B2 -> P0-E1-Peak energy, n=100",run4_v2_e1_peak100,paired mean (B2 - P0) net_kwh,same,0.160,0.001,kWh/instance,SIM_DATA_PROFILE,0.16006908001209694,PASS
-G-SCH-4,B2 violations: steps vs instances,run4_v2_e1_peak100,sum(violations) and count(violations>0) for B2,same,13|9,0,steps|instances,SIM_DATA_PROFILE,13|9,PASS
-G-PAIR-1,Schedule pair s50 B2 replayed net,run4_v2_e1_peak_b,re-render archived B2 schedule -> ledger net_kwh,data/runs/run4_v2_e1_peak_b/schedules.parquet + data/ds05_proc,15.7523,0.001,kWh,SIM_DATA_PROFILE,15.75233395362517,PASS
-G-PAIR-2,Schedule pair s50 P0 replayed net,run4_v2_e1_peak_b,re-render archived P0 schedule -> ledger net_kwh,same,15.6345,0.001,kWh,SIM_DATA_PROFILE,15.634475999904843,PASS
-G-LED-1,Ledger replay = archived results (s50 B1/B2/P0),run4_v2_e1_peak_b,max |replayed - archived| over net/peak/direct/recoverable,same + results.csv,0,0.001,kWh or kW,SIM_DATA_PROFILE,3.552713678800501e-15,PASS
-G-BILL-1,"10 cells, MV General, B2 -> P0 billed MD",run4/fac_gen_10cells,factory-clustered mean (B2 - P0) md_kw,data/runs/run4/fac_gen_10cells/facility_md.csv,15.12,0.01,kW (30-min MD),SIM_DATA_PROFILE+MEASURED,15.118315816605413,PASS
-G-BILL-2,"10 cells, MV ToU, B2 -> P0 billed MD",run4/fac_tou_10cells,"same, ToU peak window",data/runs/run4/fac_tou_10cells/facility_md.csv,12.26,0.01,kW (30-min MD),SIM_DATA_PROFILE+MEASURED,12.25544379142795,PASS
-G-FIN-1,FIN-B 10 cells MV General FX 0.21,run4/fin_fac_gen_fx0.21,clustered_summary annual_net_usd (gross; OPEX MISSING),data/runs/run4/fin_fac_gen_fx0.21/clustered_summary.csv,3482,1,USD/yr,DERIVED+ASSUMED,3481.6862623537004,PASS
-G-FIN-2,FIN-B optimistic payback 10 cells General,run4/fin_fac_gen_fx0.21,svc_econ.scenario(...) payback on known CAPEX 4220,same + data/economics_v3.yaml,1.21,0.01,years,DERIVED+ASSUMED,1.2120563663732251,PASS
+G-SCH-1,"B1 -> P0-E1-Peak energy, n=100 pairs",d022_n100,paired mean (B1 - P0) net_kwh,data/runs/d022_n100,2.883,0.001,kWh/instance,SIM_DATA_PROFILE,2.883365036296025,PASS
+G-SCH-2,"B1 -> P0-E1-Peak peak, n=100",d022_n100,paired mean (B1 - P0) peak_import_kw,data/runs/d022_n100,4.144,0.001,kW,SIM_DATA_PROFILE,4.143577629612755,PASS
+G-SCH-3,"B2 -> P0-E1-Peak energy, n=100",d022_n100,paired mean (B2 - P0) net_kwh,data/runs/d022_n100,0.212,0.001,kWh/instance,SIM_DATA_PROFILE,0.21235105295199339,PASS
+G-SCH-4,B2 violations: steps vs instances,d022_n100,sum(violations) and count(violations>0) for B2,data/runs/d022_n100,7|5,0,steps|instances,SIM_DATA_PROFILE,7|5,PASS
+G-PAIR-1,ARCHIVED Run 4: Schedule pair s50 B2 replayed net,run4_v2_e1_peak_b,re-render archived B2 schedule -> ledger net_kwh,data/runs/run4_v2_e1_peak_b/schedules.parquet + data/ds05_proc,15.7523,0.001,kWh,SIM_DATA_PROFILE,15.75233395362517,PASS
+G-PAIR-2,ARCHIVED Run 4: Schedule pair s50 P0 replayed net,run4_v2_e1_peak_b,re-render archived P0 schedule -> ledger net_kwh,same,15.6345,0.001,kWh,SIM_DATA_PROFILE,15.634475999904843,PASS
+G-LED-1,ARCHIVED Run 4: Ledger replay = archived results (s50 B1/B2/P0),run4_v2_e1_peak_b,max |replayed - archived| over net/peak/direct/recoverable,same + results.csv,0,0.001,kWh or kW,SIM_DATA_PROFILE,3.552713678800501e-15,PASS
+G-BILL-1,"10 cells, MV General, B2 -> P0 billed MD",d022_n100,factory-clustered mean (B2 - P0) md_kw,data/runs/d022_n100,8.463,0.01,kW (30-min MD),SIM_DATA_PROFILE+MEASURED,8.46277360774663,PASS
+G-BILL-2,"10 cells, MV ToU, B2 -> P0 billed MD",d022_n100,"same, ToU peak window",data/runs/d022_n100,3.328,0.01,kW (30-min MD),SIM_DATA_PROFILE+MEASURED,3.3276369313789655,PASS
+G-FIN-1,FIN-B 10 cells MV General FX 0.21,d022_n100,clustered_summary annual_net_usd (gross; OPEX MISSING),data/runs/d022_n100,1983,1,USD/yr,DERIVED+ASSUMED,1982.6016083230472,PASS
+G-FIN-2,FIN-B optimistic payback 10 cells General,d022_n100,svc_econ.scenario(...) payback on known CAPEX 4220,data/runs/d022_n100,2.13,0.01,years,DERIVED+ASSUMED,2.128516380842352,PASS
 G-AI-1,T1 previous-cycle MAE (real inference path),run4/eta,svc_ai.t1_mae previous,data/ds05_proc + data/models/run3_cycle_model,290.68,0.05,min,MEASURED held-out,290.6828604826547,PASS
 G-AI-2,T1 AI18 gated MAE (REAL inference from cycle_models.joblib),run4/eta,svc_ai.t1_mae ai18 (mode must be live),same,116.46,0.05,min,MEASURED held-out,116.45641886571065,PASS
 G-AI-3,T2 RF MAE (SAVED PREDICTION REPLAY),run4/eta,mean |q50 - true| model=rf,data/models/run4_eta/predictions_T2.parquet,62.05,0.05,min,PRED_REPLAY,62.047719354448965,PASS
-G-SAFE-1,D021 safety closure violation-free instances,run4_v2_safe_p0,count(violations == 0) of 100,data/runs/run4_v2_safe_p0/results.csv,99,0,instances,SIM_DATA_PROFILE (15-min grid),99,PASS
-G-SAFE-2,Rejection case s62 screening,run4_v2_safe_chk_final,screening.screen accepted / DC-side AFE demand,data/runs/run4_v2_safe_chk_final,False|21.04,0.01,kW DC,SIM_DATA_PROFILE,False|21.04,PASS
-G-SAFE-3,Success case s50 screening,run4_v2_e1_peak_b,screening.screen accepted,data/runs/run4_v2_e1_peak_b,True,0,bool,SIM_DATA_PROFILE,True,PASS
-G-RES-1,1-min re-score: P0 instances with AFE shortfall (n=50),derived,count(afe_steps>0) at res=1min,data/derived/resolution_check.csv,12,0,instances,DERIVED,12,PASS
+G-SAFE-1,ARCHIVED Run 4: D021 safety closure violation-free instances,run4_v2_safe_p0,count(violations == 0) of 100,data/runs/run4_v2_safe_p0/results.csv,99,0,instances,SIM_DATA_PROFILE (15-min grid),99,PASS
+G-SAFE-2,ARCHIVED Run 4: Rejection case s62 screening,run4_v2_safe_chk_final,screening.screen accepted / DC-side AFE demand,data/runs/run4_v2_safe_chk_final,False|21.04,0.01,kW DC,SIM_DATA_PROFILE,False|21.04,PASS
+G-SAFE-3,ARCHIVED Run 4: Success case s50 screening,run4_v2_e1_peak_b,screening.screen accepted,data/runs/run4_v2_e1_peak_b,True,0,bool,SIM_DATA_PROFILE,True,PASS
+G-RES-1,1-min re-score: P0 instances with AFE shortfall (n=50),d022_n100,count(afe_steps>0) at res=1min,data/runs/d022_n100,22,0,instances,DERIVED,22,PASS
+G-SCH-5,B2 to P0 peak,d022_n100,paired or saved,data/runs/d022_n100,3.473,0.001,kW,SIM_DATA_PROFILE,3.4728809889985115,PASS
+G-SCH-6,P0 violations,d022_n100,paired or saved,data/runs/d022_n100,0,0.001,instances,SIM_DATA_PROFILE,0,PASS
+G-RES-2,1-min B2 to P0 energy,d022_n100,paired or saved,data/runs/d022_n100,-0.047,0.001,kWh,DERIVED,-0.04655209295074429,PASS
+G-FIN-3,ToU 10 cells annual,d022_n100,paired or saved,data/runs/d022_n100,886,1,USD/yr,DERIVED,885.8540246540945,PASS

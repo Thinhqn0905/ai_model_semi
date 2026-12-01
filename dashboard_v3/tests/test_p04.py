@@ -57,7 +57,7 @@ def test_unscreened_proposal_cannot_be_approved_or_rejected():
 
 def test_candidate_campaigns_and_gantt():
     assert svc.candidate_campaign('v2_test_n10_s62') == 'run4_v2_safe_chk_final'
-    assert svc.candidate_campaign('v2_test_n10_s50') == 'run4_v2_safe_p0'
+    assert svc.candidate_campaign('v2_test_n10_s50') == 'd022_n100'
     assert svc.candidate_campaign('v2_test_n10_s50', 'pre') == 'run4_v2_e1_peak_b'
     f = svc.gantt_frame('v2_test_n10_s50', 'B2', 'run4_v2_safe_p0')
     assert set(f.plan) == {'before', 'after'} and len(f) == 20 and f[f.plan == 'before'].shifted.sum() == 0

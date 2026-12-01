@@ -68,3 +68,6 @@ Reading (inference):
 - **Benign browser console noise.** Deep URLs produce 404s on `<page>/_stcore/health` and on static resources. These come from Streamlit, and the E2E suite filters and documents them.
 - **Default URL.** The default page is served at `/`, not `/p01_control`.
 - **IDE warnings.** The IDE flags `regenate.*` imports as missing. This is a false positive: `core/paths.py` adds `src/` to `sys.path` at runtime.
+
+## D022 supersession (SIM_DATA_PROFILE / DERIVED)
+D022 n=100 supersedes the archived Run 4 padded-binning results. The rerun changes both binning and the D021 P0 planning margin. At 1 min B2 ? P0 energy is not established (CI includes zero), while peak reduction is robust. Planning limits are not realised protection. Multi-cell ToU cells are scheduled independently, not against the facility meter; benefits need not scale linearly. See data/runs/d022_n100/summary.md. Earlier numerical sections above describe archived Run 4.

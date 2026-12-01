@@ -49,3 +49,5 @@ src/regenate            unchanged copy of the research backend (ledger, MILP, ro
 - **s62 AFE** is compared on the DC side: 21.04 kW against 20 kW, replacing "20.62 vs 20".
 - **Step limit** is labelled planning-only.
 - **1-min resolution sensitivity** is added as a DERIVED section on P03 and P06.
+
+D022: bound n=100 corrected binning and D021 margin, facility and FIN-B; 1-min sensitivity is DERIVED. ToU cells are scheduled independently. Archived Run 4 remains superseded.

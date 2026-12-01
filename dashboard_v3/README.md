@@ -1,6 +1,6 @@
 # ReGenATE Dashboard V3
 
-ReGenATE — Intelligent Energy Coordination for Regenerative Test Cells. This is a Streamlit demonstrator of the Run 4 research results:
+ReGenATE — Intelligent Energy Coordination for Regenerative Test Cells. This is a Streamlit demonstrator of the D022 n=100 campaign (SIM_DATA_PROFILE / DERIVED). Archived Run 4 used padded binning and is superseded. The rerun changes both binning and the D021 planning margin:
 - P0-E1-Peak production-constrained scheduling
 - electrical screening
 - engineer approval

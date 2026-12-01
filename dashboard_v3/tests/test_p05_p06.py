@@ -65,7 +65,7 @@ def test_resolution_summary_matches_lead_numbers():
     if t is None:
         pytest.skip('derived resolution_check.csv not present')
     k = t.set_index(['method', 'render resolution']).instances_with_shortfall
-    assert (k['P0', '15min'], k['P0', '1min'], k['B2', '15min'], k['B2', '1min']) == (1, 12, 6, 23)
+    assert (k['P0', '15min'], k['P0', '1min'], k['B2', '15min'], k['B2', '1min']) == (0, 22, 5, 49)
 
 
 @pytest.mark.parametrize('page', ['p05_ai', 'p06_safety'])

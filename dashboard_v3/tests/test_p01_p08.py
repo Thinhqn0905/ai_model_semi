@@ -17,13 +17,13 @@ def by_key(s):
 
 def test_golden_and_selection_changes_kpis():
     b1, b2 = by_key(sel(comparator='B1')), by_key(sel(comparator='B2'))
-    assert b1['net_kwh']['value'] == pytest.approx(3.077, abs=1e-3)
-    assert b1['peak_import_kw']['value'] == pytest.approx(4.54, abs=5e-3)
-    assert b2['net_kwh']['value'] == pytest.approx(0.160, abs=1e-3)
-    assert b2['md']['value'] == pytest.approx(15.12, abs=0.01)                 # G-BILL-1, 10 cells General
-    assert (b2['md']['lo'], b2['md']['hi']) == pytest.approx((11.48, 18.12), abs=0.01)
-    assert by_key(sel(rule='tou'))['md']['value'] == pytest.approx(12.26, abs=0.01)   # G-BILL-2
-    assert b2['finb']['value'] == pytest.approx(3482, abs=1)                    # G-FIN-1
+    assert b1['net_kwh']['value'] == pytest.approx(2.883, abs=1e-3)
+    assert b1['peak_import_kw']['value'] == pytest.approx(4.144, abs=5e-3)
+    assert b2['net_kwh']['value'] == pytest.approx(0.212, abs=1e-3)
+    assert b2['md']['value'] == pytest.approx(8.463, abs=0.01)                 # G-BILL-1, 10 cells General
+    assert (b2['md']['lo'], b2['md']['hi']) == pytest.approx((6.890, 10.143), abs=0.01)
+    assert by_key(sel(rule='tou'))['md']['value'] == pytest.approx(3.328, abs=0.01)   # G-BILL-2
+    assert b2['finb']['value'] == pytest.approx(1983, abs=1)                    # G-FIN-1
     assert by_key(sel(cells=1))['md']['value'] != b2['md']['value']
     assert by_key(sel(fx='0.24'))['finb']['value'] > b2['finb']['value']
 
@@ -35,7 +35,7 @@ def test_unavailable_combination_is_na_not_zero():
 
 def test_violations_reported_as_instances_and_steps():
     v = by_key(sel(comparator='B2'))['violations']
-    assert v['value'] == 1 and '13 step(s) in 9 instance(s)' in v['scope']
+    assert v['value'] == 0 and '7 step(s) in 5 instance(s)' in v['scope']
 
 
 def test_eta_kpis_match_archived_metrics():
@@ -52,9 +52,9 @@ def test_export_has_inputs_evidence_and_no_machine_paths():
 
 def test_decomposition_and_parity():
     d = ov.decomposition().set_index('step')
-    assert d.loc['B2 → P0', 'kwh'] == pytest.approx(0.160, abs=1e-3)
+    assert d.loc['B2 → P0', 'kwh'] == pytest.approx(0.212, abs=1e-3)
     eq = ov.equal_tt_b2_p0()
-    assert eq['n_equal'] == 91 and eq['p']['mean'] > 0
+    assert eq['n_equal'] == 90 and eq['p']['mean'] > 0
 
 
 def test_safety_closure_counts():

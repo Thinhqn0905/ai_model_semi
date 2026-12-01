@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 from core import data, replay
 
-CID = 'run4_v2_e1_peak_b'          # workload campaign with archived schedules (seeds 50-99)
-LADDER_CID = 'run4_v2_e1_peak100'  # n=100 default-engine campaign for the ladder
+CID = 'd022_n100'          # workload campaign with archived schedules (seeds 50-99)
+LADDER_CID = 'd022_n100'  # n=100 default-engine campaign for the ladder
 LADDER = ['B1', 'B1p-OPT', 'B2', 'P0', 'ORACLE']
 STATION_KW = 6.0                   # 25 modules x 0.24 kW (ASSUMED benchmark scaling)
 TRACE_DT_H = 1 / 60
@@ -129,25 +129,26 @@ def equal_tt(base, method, cid=LADDER_CID):
 # --- Resolution sensitivity (lead check, DERIVED). Same archived schedules re-rendered by the backend's render_traces at
 # dt = 1/60 h (native DS05 1-min) instead of the archived 15-min scoring grid. File: data/derived/resolution_check.csv (scripts/resolution_check.py)
 # columns i (instance), m (method), res (15min|1min), net, peak, self, afe_steps, short. Archived KPIs are NOT changed.
-def resolution_check():
+def resolution_check(cid='d022_n100'):
     from core import paths
-    p = paths.DATA / "derived" / "resolution_check.csv"
+    if cid != 'd022_n100':
+        p = paths.DATA / 'derived' / 'resolution_check.csv'
+        return pd.read_csv(p) if p.exists() else None
+    p = paths.campaign_dir(cid) / 'rescore_1min.csv'
     if not p.exists():
         return None
-    d = pd.read_csv(p)
-    need = {'i', 'm', 'res', 'net', 'peak', 'self', 'afe_steps'}
-    return d if need <= set(d.columns) else None
+    one = pd.read_csv(p).assign(res='1min')
+    r = data.results(cid).rename(columns={'instance_id': 'i', 'method': 'm', 'net_kwh': 'net', 'peak_import_kw': 'peak'})
+    return pd.concat([r.assign(res='15min'), one], ignore_index=True)
 
 
 def resolution_summary(d):
-    """(means per method x resolution, paired base -> P0 net kWh per resolution)."""
-    means = d.groupby(['m', 'res'])[['net', 'peak', 'self', 'afe_steps']].mean().unstack('res')
-    means = means.reindex([m for m in LADDER if m in means.index])
+    means = d.groupby(['m', 'res'])[['net', 'peak']].mean().unstack('res')
     rows = []
     for res in ('15min', '1min'):
         r = d[d.res == res].rename(columns={'i': 'instance_id', 'm': 'method', 'net': 'net_kwh'})
         for base in ('B1', 'B2'):
-            p = data.paired(r, base, 'P0')
-            if p:
-                rows.append(dict(resolution=res, step=f'{base} → P0', **p))
+            for metric in ('net_kwh', 'peak'):
+                q = data.paired(r, base, 'P0', metric)
+                if q: rows.append(dict(resolution=res, step=f'{base} → P0', metric=metric, **q))
     return means, pd.DataFrame(rows)

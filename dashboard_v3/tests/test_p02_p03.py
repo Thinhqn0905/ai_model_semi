@@ -28,10 +28,10 @@ def test_sankey_balanced_and_no_zero_flows(cid, iid, m):
 
 def test_decomposition_matches_campaign():
     d = se.paired_rows(se.DECOMPOSITION).set_index('step')['mean']
-    assert d['B1 → B1p-OPT'] == pytest.approx(2.078, abs=1e-3)
-    assert d['B2 → P0'] == pytest.approx(0.160, abs=1e-3)
+    assert d['B1 → B1p-OPT'] == pytest.approx(1.946, abs=1e-3)
+    assert d['B2 → P0'] == pytest.approx(0.212, abs=1e-3)
     eq = se.equal_tt('B2', 'P0')
-    assert eq['n_equal'] == 91 and eq['paired']['mean'] == pytest.approx(0.158, abs=1e-3)
+    assert eq['n_equal'] == 90 and eq['paired']['mean'] == pytest.approx(0.216, abs=1e-3)
 
 
 def test_station_states_signs():
@@ -79,7 +79,7 @@ def test_p02_play_advances_and_pause():
 def test_ladder_no_link_is_not_zero():
     lad = se.ladder()
     assert lad.loc['B1', 'direct_reuse_kwh'] != lad.loc['B1', 'direct_reuse_kwh']      # NaN, not 0
-    assert lad.loc['B2', 'violation_steps'] == 13 and lad.loc['B2', 'instances_with_violation'] == 9
+    assert lad.loc['B2', 'violation_steps'] == 7 and lad.loc['B2', 'instances_with_violation'] == 5
 
 
 def test_resolution_sensitivity_values():
@@ -87,7 +87,7 @@ def test_resolution_sensitivity_values():
     if d is None:
         pytest.skip('data/derived/resolution_check.csv not present')
     means, pairs = se.resolution_summary(d)
-    r = pairs.set_index(['resolution', 'step'])['mean']
-    assert r[('15min', 'B2 → P0')] == pytest.approx(0.105, abs=2e-3)
-    assert r[('1min', 'B2 → P0')] == pytest.approx(-0.173, abs=2e-3)
-    assert means.loc['P0', ('self', '1min')] < 0.05 * means.loc['P0', ('self', '15min')]
+    r = pairs[pairs.metric == 'net_kwh'].set_index(['resolution', 'step'])['mean']
+    assert r[('15min', 'B2 → P0')] == pytest.approx(0.212, abs=2e-3)
+    assert r[('1min', 'B2 → P0')] == pytest.approx(-0.047, abs=2e-3)
+    assert means.loc['P0', ('peak', '1min')] > means.loc['P0', ('peak', '15min')]

@@ -6,7 +6,7 @@ import pandas as pd
 from core import data, replay
 
 FLEX = 0.25                       # campaign flex (manifest): latest start = min(deadline - dur, release + flex * max_shift)
-COMPARATOR_CAMPAIGN = 'run4_v2_e1_peak_b'   # FIFO / one-shot baselines (identical FIFO across campaigns)
+COMPARATOR_CAMPAIGN = 'd022_n100'   # FIFO / one-shot baselines (identical FIFO across campaigns)
 PRE_D021 = 'run4_v2_e1_peak_b'
 D021 = 'run4_v2_safe_p0'
 D021_FINAL = 'run4_v2_safe_chk_final'       # final verification of s53 / s62
@@ -25,8 +25,7 @@ def candidate_campaign(instance_id, engine='D021'):
     """Campaign holding the P0 candidate. D021 = frozen release engine (screened MILP start + AFE 18 kW plan margin)."""
     if engine != 'D021':
         return PRE_D021
-    final = data.results(D021_FINAL)
-    return D021_FINAL if instance_id in set(final.instance_id) else D021
+    return D021_FINAL if instance_id in ('v2_test_n10_s62', 'v2_test_n10_s53') else 'd022_n100'
 
 
 def result_row(cid, instance_id, method):

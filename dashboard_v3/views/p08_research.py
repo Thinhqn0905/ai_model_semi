@@ -20,7 +20,7 @@ def render():
 
     with tabs[0]:
         lad = ov.ladder()
-        st.markdown(f'Run 4 default-engine campaign `{ov.ENGINE}`, n=100 matched DS06 workloads, paired bootstrap 95 % CI '
+        st.markdown(f'D022 campaign `{ov.ENGINE}`, n=100 matched DS06 workloads, paired bootstrap 95 % CI '
                     f'(10 000 resamples, seed 0). **{SIM_DATA}**.')
         c1, c2 = st.columns(2)
         c1.plotly_chart(_ci_bar(lad[lad.method != 'B1'], 'method', 'saved_vs_B1_kwh', 'ci_lo', 'ci_hi', 'Net M0 energy saved vs B1', 'kWh/instance'),
@@ -30,7 +30,7 @@ def render():
         c2.plotly_chart(fig, width='stretch')
         st.dataframe(lad.round(3), hide_index=True, width='stretch')
         st.caption('violation_steps counts violating slots (+ deadline misses); instances_with_violation counts workloads. '
-                   'Reports quoting "B2 13/100" mean 13 steps in 9 instances. ORACLE knows true durations and is not deployable.')
+                   'Archived Run 4 (padded binning, superseded by D022) reported 13 steps in 9 instances. ORACLE knows true durations and is not deployable.')
 
     with tabs[1]:
         dec = ov.decomposition()

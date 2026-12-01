@@ -96,7 +96,7 @@ def test_sidebar_selection_changes_kpis(page, server):
     base = card_texts(page)
     _pick(page, 'Comparator', 'B1 regen-to-AC (FIFO)')
     after_comp = card_texts(page)
-    assert after_comp != base and any('3.077' in t for t in after_comp)
+    assert after_comp != base and any('2.883' in t for t in after_comp)  # B1->P0, D022 n=100 re-run
     _pick(page, 'Comparator', 'B2 shared DC, FIFO')
     _radio(page, 'Cells behind one meter', '3')
     after_cells = card_texts(page)

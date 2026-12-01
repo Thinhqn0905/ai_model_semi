@@ -12,11 +12,11 @@ OBSERVED = {}
 
 def _observe(cid):
     r = data.results
-    if cid == 'G-SCH-1': return data.paired(r('run4_v2_e1_peak100'), 'B1', 'P0')['mean']
-    if cid == 'G-SCH-2': return data.paired(r('run4_v2_e1_peak100'), 'B1', 'P0', 'peak_import_kw')['mean']
-    if cid == 'G-SCH-3': return data.paired(r('run4_v2_e1_peak100'), 'B2', 'P0')['mean']
+    if cid == 'G-SCH-1': return data.paired(r('d022_n100'), 'B1', 'P0')['mean']
+    if cid == 'G-SCH-2': return data.paired(r('d022_n100'), 'B1', 'P0', 'peak_import_kw')['mean']
+    if cid == 'G-SCH-3': return data.paired(r('d022_n100'), 'B2', 'P0')['mean']
     if cid == 'G-SCH-4':
-        v = data.violation_summary(r('run4_v2_e1_peak100')).loc['B2']; return f"{v.violation_steps}|{v.instances_with_violation}"
+        v = data.violation_summary(r('d022_n100')).loc['B2']; return f"{v.violation_steps}|{v.instances_with_violation}"
     if cid in ('G-PAIR-1', 'G-PAIR-2'):
         return replay.ledger_series('run4_v2_e1_peak_b', 'v2_test_n10_s50', 'B2' if cid.endswith('1') else 'P0')[1]['net_kwh']
     if cid == 'G-LED-1':
@@ -38,8 +38,14 @@ def _observe(cid):
         s = screening.screen('run4_v2_safe_chk_final', 'v2_test_n10_s62', 'P0'); return f"{s['accepted']}|{s['checks'][0]['observed_value']:.2f}"
     if cid == 'G-SAFE-3': return str(screening.screen('run4_v2_e1_peak_b', 'v2_test_n10_s50', 'P0')['accepted'])
     if cid == 'G-RES-1':
-        d = pd.read_csv(APP / 'data' / 'derived' / 'resolution_check.csv'); d = d[(d.res == '1min') & (d.m == 'P0')]
-        return int((d.afe_steps > 0).sum())
+        d = pd.read_csv(APP / 'data' / 'runs' / 'd022_n100' / 'rescore_1min.csv'); d = d[d.m == 'P0']
+        return int((d.short > 1e-9).sum())
+    if cid == 'G-SCH-5': return data.paired(r('d022_n100'), 'B2', 'P0', 'peak_import_kw')['mean']
+    if cid == 'G-SCH-6': return int((r('d022_n100').query("method == 'P0'").violations > 0).sum())
+    if cid == 'G-RES-2':
+        d = pd.read_csv(APP / 'data' / 'runs' / 'd022_n100' / 'rescore_1min.csv').rename(columns={'i':'instance_id', 'm':'method'})
+        return data.paired(d, 'B2', 'P0', 'net')['mean']
+    if cid == 'G-FIN-3': return float(svc_econ.clustered('tou', '0.21', 'MV', 10).annual_net_usd)
     raise KeyError(cid)
 
 

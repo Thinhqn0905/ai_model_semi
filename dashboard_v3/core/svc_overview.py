@@ -7,7 +7,7 @@ import yaml
 from core import data, paths
 from core.evidence import SIM_DATA, DERIVED, ASSUMED, SOURCE, NOT_VERIFIED, MEASURED, na
 
-ENGINE = 'run4_v2_e1_peak100'           # n=100 default-engine campaign (B1/B1p-OPT/B2/P0/ORACLE)
+ENGINE = 'd022_n100'           # n=100 default-engine campaign (B1/B1p-OPT/B2/P0/ORACLE)
 FAC_P0 = 'P0@v2_e1_peak'                 # P0-E1-Peak schedules placed at the facility meter (fin_facility.TARGET)
 POLICY = 'P0'
 

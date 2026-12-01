@@ -7,9 +7,9 @@ from core import finance_interface as fi, svc_econ as se
 
 def test_golden_md_10_cells():
     g = se.md_reduction('general', 10)
-    assert g['mean'] == pytest.approx(15.12, abs=0.01) and g['lo'] == pytest.approx(11.48, abs=0.05) and g['hi'] == pytest.approx(18.12, abs=0.05)
-    assert se.md_reduction('tou', 10)['mean'] == pytest.approx(12.26, abs=0.01)
-    assert se.md_reduction('general', 1)['mean'] == pytest.approx(2.12, abs=0.01)
+    assert g['mean'] == pytest.approx(8.463, abs=0.01) and g['lo'] == pytest.approx(6.890, abs=0.05) and g['hi'] == pytest.approx(10.143, abs=0.05)
+    assert se.md_reduction('tou', 10)['mean'] == pytest.approx(3.328, abs=0.01)
+    assert se.md_reduction('general', 1)['mean'] == pytest.approx(1.170, abs=0.01)
 
 
 def test_md_is_not_linear_in_cells():
@@ -19,8 +19,8 @@ def test_md_is_not_linear_in_cells():
 def test_golden_finb_10_cells_and_reproduction():
     cl = se.clustered('general', '0.21', 'MV', 10)
     sc = se.scenario(cl.annual_gross_local, 0.21)
-    assert sc['net_usd'] == pytest.approx(3482, abs=1) and cl.annual_net_usd == pytest.approx(sc['net_usd'], abs=0.01)
-    assert sc['payback_y'] == pytest.approx(4220 / 3482, abs=0.01)
+    assert sc['net_usd'] == pytest.approx(1983, abs=1) and cl.annual_net_usd == pytest.approx(sc['net_usd'], abs=0.01)
+    assert sc['payback_y'] == pytest.approx(4220 / 1983, abs=0.01)
     assert sc['npv_usd'] == pytest.approx(cl.npv, abs=0.01) and sc['capex_ceiling_3y'] == pytest.approx(cl.ceiling_3y, abs=0.01)
     assert cl.annual_demand_local / cl.annual_gross_local > 0.95          # benefit is almost all billed demand
 
