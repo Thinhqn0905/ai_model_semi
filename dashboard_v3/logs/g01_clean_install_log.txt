@@ -1,0 +1,24 @@
+== G01 clean install 2026-11-29T17:20:22Z
+folder: k:/tmp/regenate_v3_clean (copy without runtime/, caches)
+Python 3.11.9
+highspy==1.16.0
+joblib==1.5.2
+lightgbm==4.7.0
+numpy==2.0.2
+pandas==2.3.3
+playwright==1.65.2
+plotly==7.1.0
+pyarrow==25.0.1
+pytest==9.1.1
+PyYAML==6.0.2
+scikit-learn==1.7.1
+scipy==1.15.3
+simpy==4.1.1
+streamlit==1.65.0
+== unit
+................................................................         [100%]
+64 passed, 13 deselected in 87.49s (0:01:27)
+== e2e
+.............                                                            [100%]
+13 passed in 127.56s (0:02:07)
+(snapshot taken before tests/test_golden.py was added; the full 82 unit + 13 e2e are re-run from the release zip below)

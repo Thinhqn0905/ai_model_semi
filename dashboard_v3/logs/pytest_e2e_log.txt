@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.7.0 -- K:\Downloads\SEMIEXPO\ReGenATE_Dashboard_Handoff\.venv\Scripts\python.exe
+rootdir: K:\Downloads\SEMIEXPO\ReGenATE_Dashboard_Handoff\09_output\dashboard_v3
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/e2e/test_e2e.py::test_page_loads_with_banner[] PASSED              [  7%]
+tests/e2e/test_e2e.py::test_page_loads_with_banner[p02_monitoring] PASSED [ 15%]
+tests/e2e/test_e2e.py::test_page_loads_with_banner[p03_energy] PASSED    [ 23%]
+tests/e2e/test_e2e.py::test_page_loads_with_banner[p04_scheduling] PASSED [ 30%]
+tests/e2e/test_e2e.py::test_page_loads_with_banner[p05_ai] PASSED        [ 38%]
+tests/e2e/test_e2e.py::test_page_loads_with_banner[p06_safety] PASSED    [ 46%]
+tests/e2e/test_e2e.py::test_page_loads_with_banner[p07_economics] PASSED [ 53%]
+tests/e2e/test_e2e.py::test_page_loads_with_banner[p08_research] PASSED  [ 61%]
+tests/e2e/test_e2e.py::test_sidebar_selection_changes_kpis PASSED        [ 69%]
+tests/e2e/test_e2e.py::test_p02_step_and_seek_change_timestamp PASSED    [ 76%]
+tests/e2e/test_e2e.py::test_p04_success_approve_writes_audit PASSED      [ 84%]
+tests/e2e/test_e2e.py::test_p04_failure_blocks_approve_and_reject_keeps_prior PASSED [ 92%]
+tests/e2e/test_e2e.py::test_p07_large_opex_gives_no_finite_payback PASSED [100%]
+
+======================= 13 passed in 122.26s (0:02:02) ========================
