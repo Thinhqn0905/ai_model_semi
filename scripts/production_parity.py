@@ -3,7 +3,7 @@ import sys
 import pandas as pd
 from regenate.evaluation.stats import paired_ci
 
-SOURCE = Path('dashboard_v3/data/runs/run4_v2_e1_peak100/results.csv')
+SOURCE = Path('runs/r7_d022_n100/results.csv')
 OUTPUT = Path('runs/r7_site/parity.csv')
 METHODS = ['B1', 'B2', 'B1p-OPT', 'P0', 'ORACLE']
 BOUNDARY = 'SIM_DATA_PROFILE'
