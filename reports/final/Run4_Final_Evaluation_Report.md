@@ -1,5 +1,4 @@
 # ReGenATE - Run 4 Final Evaluation Report (consolidated)
-
 Repository github.com/Thinhqn0905/ai_model_semi; local D:/Subject_ProjectClass/semipox. Raw-result bindings: docs/raw_binding_manifest.md
 (Drive MyDrive/semiexpo/ai_runs/drive_manifest.json). Decisions D001-D019 (docs/decisions.md). Dashboard screenshots: reports/run4/screenshots/
 (16 pages). Prior art: reports/run4/prior_art.md.
@@ -10,9 +9,7 @@ qualification, actual costs).
 Missing sections: none
 
 ## 1 Dataset
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 Registry and provenance: `data/manifests/dataset_registry.json`, `reports/run4/dataset_registry.md`. Counts below are SOURCE_REPORTED or MEASURED source observations; CI and baseline not applicable. Unknown fields are NOT_VERIFIED.
 
 | Dataset / source | Samples; features; split; role and provenance |
@@ -27,16 +24,11 @@ Registry and provenance: `data/manifests/dataset_registry.json`, `reports/run4/d
 | DS08 https://doi.org/10.6084/m9.figshare.21893808.v3 | MISSING local data; publication reports 386 customer CSVs, time and interval energy; split not established; external candidate. `reports/run4/ds08_audit.md` |
 
 ## 2 AI benchmark
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 MEASURED observations, derived forecast metrics; no site or energy claim. Full model-by-horizon NMAE, skill and coverage tables are in `reports/ai/branch_A_ds02.md`, `reports/ai/branch_B_ds04.md`, with raw metric paths `runs/ai/ds02/model_metrics.csv`, `runs/ai/ds04/model_metrics.csv`; model definitions and matched splits are in `reports/run3/cross_dataset_benchmark.md`. DS05 model-by-target skill and coverage are in `reports/ai/branch_C_ds05.md`, raw `results/ai_ds05_branchC/*`. Baselines are persistence for DS02/DS04 and previous cycle for DS05. MAE, RMSE, sample counts, latency and model size are NOT_VERIFIED where not recorded in those tables; CI not recorded. Strongest baseline varies by dataset and horizon; do not infer it across incompatible protocols. Model size: not recorded. Additional metrics absent from the source tables remain NOT_VERIFIED.
 
-
 ### Recorded model tables
-
 Boundary MEASURED source observations; derived metrics; baseline persistence (DS02/DS04), previous cycle (DS05); confidence intervals, sample counts per row and model size not recorded in these reports. NMAE is dimensionless; coverage is a fraction. MAE, RMSE and latency are not recorded in these report tables unless shown below; missing values are NOT_VERIFIED. Model IDs and protocols: `reports/run3/cross_dataset_benchmark.md`.
-
 DS02: `reports/ai/branch_A_ds02.md`; raw `runs/ai/ds02/model_metrics.csv`.
 
 | dataset | horizon | model | nmae | skill_vs_persistence | coverage80 |
@@ -104,7 +96,6 @@ DS02: `reports/ai/branch_A_ds02.md`; raw `runs/ai/ds02/model_metrics.csv`.
 | C | 30 | M4 | 0.1161 | -0.1246 | 0.4453 |
 | C | 30 | M5 | 0.1119 | -0.0837 | 0.6131 |
 | C | 30 | M6 | 0.1013 | 0.0187 | 0.6345 |
-
 DS04: `reports/ai/branch_B_ds04.md`; raw `runs/ai/ds04/model_metrics.csv`.
 
 | dataset | horizon | model | nmae | skill_vs_persistence | coverage80 |
@@ -151,7 +142,6 @@ DS04: `reports/ai/branch_B_ds04.md`; raw `runs/ai/ds04/model_metrics.csv`.
 | B | 12 | M4 | 0.0339 | -0.1835 | 0.799 |
 | B | 12 | M5 | 0.0278 | 0.0302 | 0.8825 |
 | B | 12 | M6 | 0.0287 | -0.0025 | 0.8563 |
-
 DS05: `reports/ai/branch_C_ds05.md`; raw `results/ai_ds05_branchC/*`; held-out test samples 22,178, target-dependent availability not recorded; skill relative to previous cycle, units target kW or minutes.
 
 | Target (module kW / minutes) | AI01 persistence | AI03 ridge | AI04 RF | AI05 XGBoost | AI10 quantile LGBM (P50) | AI10 coverage P10-P90 |
@@ -170,9 +160,7 @@ DS05: `reports/ai/branch_C_ds05.md`; raw `results/ai_ds05_branchC/*`; held-out t
 | remaining duration | 0.720 | 0.755 |
 
 ## 3 AI ETA
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 MEASURED DS05 held-out data; previous-cycle baseline; CI not recorded. Battery cycles are a proxy. `reports/run4/ai_eta.md`; raw `MyDrive/semiexpo/ai_runs/run4/eta/`; TCN raw `ai_runs/run4/eta_tcn/`. RMSE and relative-error summaries not recorded in these tables.
 
 | Task / model | n | MAE min | Skill | Coverage | Latency ms/sample |
@@ -181,13 +169,10 @@ MEASURED DS05 held-out data; previous-cycle baseline; CI not recorded. Battery c
 | T1 RF / quantile LGBM CQR | 2,210 | 552 / 188.5 | -0.90 / 0.35 | not recorded / 0.780 | <0.03 / 0.033 |
 | T2 previous / RF selected | 24,141 | 154.4 / 62.0 | 0 / 0.60 | not recorded | 0 / 0.009 |
 | T2 quantile LGBM CQR / TCN CQR | 24,141 | 99.6 / 104.1 | 0.36 / 0.33 | 0.756 / 0.767 | 0.036 / 0.19 CPU |
-
 T1 normal MAE previous/AI18 7.9/10.2 min, abnormal 2,240/849 min; T2 normal previous/RF 47.3/32.9 min, abnormal 760.3/226.9 min; subset n not recorded. `reports/run4/ai_eta.md`, `MyDrive/semiexpo/ai_runs/run4/eta/`. CQR coverage is empirical, not a guaranteed bound; TCN run's matched-key verification is unresolved in `reports/run4/ai_eta_tcn.md`.
-
-
 Additional ETA models and progress bins: MEASURED held-out DS05; baseline previous cycle; CI and subset n not recorded; MAE in minutes, skill and coverage dimensionless; `reports/run4/ai_eta.md`, raw `MyDrive/semiexpo/ai_runs/run4/eta/`, TCN `ai_runs/run4/eta_tcn/` (matched keys NOT_VERIFIED).
-
 T1 (total duration before start), test n = 2,210 cycles:
+
 | Model | MAE | skill | coverage80 | predict ms |
 |---|---|---|---|---|
 | previous cycle (recipe) | 290.7 | 0 | - | 0 |
@@ -203,9 +188,7 @@ T1 (total duration before start), test n = 2,210 cycles:
 | quantile LightGBM P50 + CQR | 99.6 | +0.36 | 178.7 | 89.9 | 86.9 | 90.9 (-0.29) | **0.756** | 338 |
 
 ## 4 AI downstream
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 SIM_DATA_PROFILE: measured DS05 cycles with assumed scaling and windows; paired n=100 against P0, positive means reduction; paired 95% CI. Common instances and ledger within each campaign; equality of tardiness is not universal, so the comparisons do not isolate causal effects. Site performance NOT_VERIFIED. `reports/ai/ai_exp12_ds06.md`, `MyDrive/semiexpo/ai_runs/v2_flex025_n100.csv`; `reports/run3/root_cause_analysis.md`, `MyDrive/semiexpo/ai_runs/run3/v2_diag/results.csv`; `reports/run3/ai_run3.md`, `MyDrive/semiexpo/ai_runs/run3/v2_p5/results.csv`, `MyDrive/semiexpo/ai_runs/run3/v2_{pq_gated,pq_ungated,pqstar}/results.csv`, `MyDrive/semiexpo/ai_runs/run3/v2_pqd/results.csv`.
 
 | Variant | Energy reduction kWh [CI] | Peak reduction kW [CI] | Tardiness reduction h [CI] |
@@ -223,7 +206,6 @@ SIM_DATA_PROFILE: measured DS05 cycles with assumed scaling and windows; paired 
 | P3* / P4* | -0.009 [-0.022,0.003] | -0.27 [-0.86,0.32] | not recorded |
 | TR_RUN / TR_Q / TR_ALL | 0.024 [0.013,0.037] / 0.049 [0.035,0.064] / 0.094 [0.077,0.112] | 0.16 [-0.25,0.57] / 0.82 [0.31,1.36] / 1.12 [0.59,1.65] | paired CI not recorded |
 | ORACLE | 0.094 [0.077,0.112] | 1.14 [0.57,1.72] | paired CI not recorded |
-
 Perfect queued and running information are different interventions, not additive causal contributions. P0→P5s CI crosses zero; P0→ORACLE is a ceiling. Raw bindings are reconciled by the Drive manifest; MyDrive/semiexpo/ai_runs/run3/v2_diag/results.csv (sha256 4a8d6b74b0c8a154). `reports/run4/contribution_decomposition.md`, `reports/run3/metric_audit_v3.md`.
 
 ## 5 AI-BILL
@@ -246,6 +228,7 @@ Earlier months (2019-05/07, 12 facility-months, reports/run4/facility_billing.md
 P0-E1-Peak (n.s.); 5-cell P0-BILL worse than P0-E1-Peak by ~6 kW.
 Forecaster accuracy (test months Aug-Sep, 10 factories, decision stride 2 h, metrics re-exported with `--reuse` after the duplicate-column fix,
 no retraining; Drive `MyDrive/semiexpo/ai_runs/run4/facility_load_metrics/metrics.csv`), mean over factories:
+
 | Horizon (15-min slots) | LightGBM skill vs hist | persistence skill vs hist | Q-LightGBM P50 skill | LightGBM peak recall | P10-P90 coverage |
 |---|---|---|---|---|---|
 | 1-4 | +0.32 | +0.66 | +0.30 | 0.08 | 0.62 |
@@ -254,16 +237,13 @@ no retraining; Drive `MyDrive/semiexpo/ai_runs/run4/facility_load_metrics/metric
 | 33-60 | +0.19 | -0.23 | +0.20 | 0.06 | 0.60 |
 MAE improves on the historical profile, but peak-event recall is <= 0.13 and intervals are under-covered (0.60 vs 0.80): the forecast does
 not locate the facility peaks that drive the bill, which explains the downstream NO-GO.
-
 **Go/No-Go: AI-BILL = NO-GO.** The learned facility-load forecast is indistinguishable from the historical-profile forecast (+0.10 kW, 1/12) and
 does not beat the default engine. A perfect background forecast would give a significant billing gain in the test months (+2.56 kW vs
 P0-E1-Peak) but not in May/July, so billing-aware scheduling is a conditional research lead that needs real facility meter data, not a
 deployable function. Default remains P0-E1-Peak (D006/D019). No further AI scheduling experiments (D018/D019).
 
 ## 6 Energy optimisation ladder B0..ORACLE
-
-Reconciliation (SIM_DATA_PROFILE): baselines are matched by instance within each file; P0 rows match across the diagnostic and Run 3 forecast files. In the Run 2 ladder B3 has one infeasible tardiness-stage instance (99/100 optimal); flex 1.0 has time-limit incumbents for ORACLE 17/26 and B3 18/26, so the reported oracle saving is a lower bound, not a certified optimum: MyDrive/semiexpo/ai_runs/v2_flex1/results.csv (sha256 43b3f53afd3a6284). Rolling P0 has higher mean tardiness than one-shot methods (0.18?0.25 h versus 0.105?0.174 h); energy comparisons are not equal-production unless an equal-tardiness subset is stated. In the merged E1 run B2 has 13/100 violations, P0 1/100, and optimized one-shot 0; PQd has 2/100: MyDrive/semiexpo/ai_runs/run4/v2_wpc_gated (sha256 f346ca242945923d), MyDrive/semiexpo/ai_runs/run4_rt2/v2_e1_peak100/results.csv (sha256 57cd90452ba6e187).
-
+D022 comparisons use corrected binning and the D021 planning margin; production outcomes differ. D022 P0 has 0/100 recorded 15-min violations; B2 has 7 steps in 5/100 instances; 1-min AFE short affects P0 22/100 and B2 49/100; CI not reported, SIM_DATA_PROFILE / DERIVED, source `runs/r7_d022_n100/summary.md`. P0 starts: 99 milp_e1 and 1 fifo_screened_ok, no unscreened fallback. Independent protection remains mandatory.
 DS06 replays measured DS05 cycle shapes with assumed scaling and windows: **SIM_DATA_PROFILE**, site NOT_VERIFIED. Same ledger and paired instances are intended; differing tardiness and electrical conditions require reconciliation before causal claims (`reports/run3/metric_audit_v3.md`). Means below have no reported CI; raw result `MyDrive/semiexpo/ai_runs/v2_flex025_n100.csv`, source `reports/ai/ai_exp12_ds06.md`.
 
 | Method | n | Net M0 kWh/instance | Peak kW | CI |
@@ -272,9 +252,7 @@ DS06 replays measured DS05 cycle shapes with assumed scaling and windows: **SIM_
 | B1p / B1p-OPT / B2 | 100 | 9.45 / 9.45 / 8.69 | 14.71 / 14.23 / 14.64 | Not reported |
 | B3 | 99 | 8.55 | 11.60 | Not reported |
 | P0 / P1 / P2 / P3 / P4 / ORACLE | 100 | 8.45 / 8.46 / 8.47 / 8.47 / 8.47 / 8.35 | 11.34 / 11.68 / 11.58 / 11.90 / 11.74 / 10.19 | Not reported |
-
-Primary comparison, B1 → P0-E1-Peak: 3.077 kWh saved [2.967, 3.186], peak reduction 4.54 kW [3.76, 5.31], paired 95% CI, n=100, SIM_DATA_PROFILE; raw `ai_runs/run4_rt2/v2_e1_peak100` and `run4_rt2/v2_e1_peak_b/results.csv`, `reports/run3/e1_electrical_constraints.md`. P0 tardiness 0.18 h versus 0.14 h one-shot, and P0 has one modeled violation versus 13 for B2: unequal tardiness and modeled violations limit this comparison; MyDrive/semiexpo/ai_runs/run4_rt2/v2_e1_peak100/results.csv (sha256 57cd90452ba6e187). P0 → ORACLE energy headroom 0.094 kWh [0.077, 0.112], n=100, SIM_DATA_PROFILE, `MyDrive/semiexpo/ai_runs/v2_flex025_n100.csv`; P1 versus P0 is 0.018 kWh worse [0.005, 0.030], same source. Import/export, direct reuse and matching ratio, throughput/makespan, solver runtime and gap for this matched ladder: NOT_VERIFIED here; do not infer them from net energy.
-
+B1 -> P0: 2.883 kWh/instance [2.776, 2.989] and 4.144 kW [3.451, 4.835]; B2 -> P0: 0.212 kWh/instance [0.167, 0.255] and 3.473 kW [2.806, 4.128]; paired 95% CI, n=100, SIM_DATA_PROFILE. P0 tardiness is +0.050 h [0.016, 0.090] vs B2; equal production NOT_VERIFIED. Source: `runs/r7_d022_n100/summary.md`. At 1 min B2 -> P0 is -0.047 kWh/instance [-0.205, 0.089] and 1.835 kW [1.204, 2.446], paired 95% CI, n=100, DERIVED from SIM_DATA_PROFILE; energy benefit is not established. Source: `runs/r7_d022_n100/summary.md`.
 Additional matched ladder comparisons: n=100 except B3 n=99, paired 95% CI, SIM_DATA_PROFILE; baseline and raw `MyDrive/semiexpo/ai_runs/v2_flex025_n100.csv` (`reports/ai/ai_exp12_ds06.md`). Positive means lower energy or peak than baseline.
 
 | Baseline -> method | kWh [CI] | peak kW [CI] | wins energy |
@@ -288,11 +266,8 @@ Additional matched ladder comparisons: n=100 except B3 n=99, paired 95% CI, SIM_
 | P0 -> ORACLE | 0.094 [0.077, 0.112] | 1.14 [0.57, 1.72] | 94/100 |
 
 ## 7 Electrical feasibility
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
-Reconciliation (SIM_DATA_PROFILE): baselines are matched by instance within each file; P0 rows match across the diagnostic and Run 3 forecast files. In the Run 2 ladder B3 has one infeasible tardiness-stage instance (99/100 optimal); flex 1.0 has time-limit incumbents for ORACLE 17/26 and B3 18/26, so the reported oracle saving is a lower bound, not a certified optimum: MyDrive/semiexpo/ai_runs/v2_flex1/results.csv (sha256 43b3f53afd3a6284). Rolling P0 has higher mean tardiness than one-shot methods (0.18?0.25 h versus 0.105?0.174 h); energy comparisons are not equal-production unless an equal-tardiness subset is stated. In the merged E1 run B2 has 13/100 violations, P0 1/100, and optimized one-shot 0; PQd has 2/100: MyDrive/semiexpo/ai_runs/run4/v2_wpc_gated (sha256 f346ca242945923d), MyDrive/semiexpo/ai_runs/run4_rt2/v2_e1_peak100/results.csv (sha256 57cd90452ba6e187).
-
+D022 comparisons use corrected binning and the D021 planning margin; production outcomes differ. D022 P0 has 0/100 recorded 15-min violations; B2 has 7 steps in 5/100 instances; 1-min AFE short affects P0 22/100 and B2 49/100; CI not reported, SIM_DATA_PROFILE / DERIVED, source `runs/r7_d022_n100/summary.md`. P0 starts: 99 milp_e1 and 1 fifo_screened_ok, no unscreened fallback. Independent protection remains mandatory.
 D019 retains AFE 20 kW / bus 32 kW as the reference and identifies AFE 20 kW / bus 16 kW as the cost-optimised candidate. On the same 30 simulated instances the candidate has zero violations, 100% twin approval, and unchanged energy and tardiness; raw MyDrive/semiexpo/ai_runs/run4_rt3/v2_size_afe20_bus16 (sha256 9b253122). AFE 10 kW has three infeasible ORACLE cases: MyDrive/semiexpo/ai_runs/run4_rt3/v2_size_afe10_bus32 (sha256 ad65c2b5dcde9508).
 
 | Comparison | Result | Boundary and raw evidence |
@@ -301,9 +276,7 @@ D019 retains AFE 20 kW / bus 32 kW as the reference and identifies AFE 20 kW / b
 | E1 cost, ORACLE vs E0 | +0.0021 kWh [0.0006, 0.0043], paired 95% CI, n=50 | SIM_DATA_PROFILE; same run and report |
 | Sizing, E1 | At 15 kW AFE / 32 kW bus, P0 has 1 violation and twin approval 0.967; at 20 / 16 kW, P0 and B2 have zero violations and approval 1.000; n=30, CI not reported | SIM_DATA_PROFILE; `ai_runs/run4_rt3/sizing_summary.csv`, `ai_runs/run4_rt3/screen_sizing_summary.csv`; `reports/run3/e1_electrical_constraints.md` |
 | 10 kW AFE | ORACLE 27/30 solved; P0 twin approval 0.667; CI not reported | SIM_DATA_PROFILE; same sizing paths |
-
 The later sizing screening table is the D019 simulation evidence; its older pending placeholder is superseded. UV and overcurrent are modeled rejection causes; actual voltage/current excursions and protection qualification are NOT_VERIFIED. Twin parameters are assumed; independent protection and engineer approval remain required. Failure injection v1 and v2 report simulation-only passes, respectively `runs/fail_v1/pytest_run3.log` and `runs/run3/fail/pytest_fail2_run2.log`, SIM_ASSUMED_PROFILE; case evidence `runs/fail_v1/` and `runs/run3/fail/`, sources `reports/safety/failure_injection.md`, `reports/run3/failure_injection_v2.md`.
-
 Full sizing results, n=30, CI not reported, SIM_DATA_PROFILE; raw `ai_runs/run4_rt3/sizing_summary.csv`, `ai_runs/run4_rt3/screen_sizing_summary.csv`; `reports/run3/e1_electrical_constraints.md`. The reported screening is simulation only.
 
 | AFE / bus kW | ORACLE solved; peak kW | P0 violations; peak kW | B2 violations | twin approval B2 / P0 / ORACLE |
@@ -315,23 +288,18 @@ Full sizing results, n=30, CI not reported, SIM_DATA_PROFILE; raw `ai_runs/run4_
 | 20 / 24 | 30/30; 8.81 | 0; 10.23 | 0 | Not reported |
 | 20 / 32 | 30/30; 8.81 | 0; 10.23 | 0 | Not reported |
 | 30 / 32 | 30/30; 8.81 | 0; 10.23 | 0 | 1.000 / 1.000 / 1.000 |
-
 E0 -> E1 twin approval for B2 is 94% -> 94% and B1p-OPT 92% -> 92%, n=50, CI not reported, SIM_DATA_PROFILE, raw `MyDrive/semiexpo/ai_runs/run3/v2_e1/results.csv`, `screen_e1.csv` (`reports/run3/e1_electrical_constraints.md`). V1 cases: forecast wrong, sensor loss, MES disconnect, AFE saturation, bus overvoltage, test delay, engineer reject, solver timeout, replanner exception; v2: solver timeout, invalid AI, NaN power, engineer rejection. Case-level simulated PASS evidence is the individual JSON files in `runs/fail_v1/` and `runs/run3/fail/`, SIM_ASSUMED_PROFILE, `reports/safety/failure_injection.md`, `reports/run3/failure_injection_v2.md`.
 
 ## 8 Facility level
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 DS06 simulated cells are added to unsynchronised measured DS07 facility loads, not site savings; **SIM_DATA_PROFILE + MEASURED**, site NOT_VERIFIED. DS08 robustness is MISSING: metadata audit only, no archive or qualifying complete customer subset (`reports/run4/ds08_audit.md`, `data/manifests/ds08_metadata.json`). DS07 uses 10 factories and 70 factory-months; factory-clustered paired 95% CI supersedes month-level CI. Source `reports/run4/facility_billing.md`, raw `MyDrive/semiexpo/ai_runs/run4/fac_grid_tnb/facility_md.csv` and `ai_runs/run4/fac_{gen,tou}_{3,5,10}cells`.
 
 | Baseline → method | Rule | Mean MD reduction kW [95% CI] | Factories won | n |
 |---|---|---|---|---|
-| B2 → P0-E1-Peak | General | 2.12 [0.86, 3.32] | 9/10 | 70 |
-| B2 → P0-E1-Peak | ToU | 1.73 [0.73, 2.68] | 8/10 | 70 |
+| B2 -> P0-E1-Peak | General | 1.170 [0.414, 1.966] | NOT_REPORTED | 70 |
+| B2 -> P0-E1-Peak | ToU | 1.923 [0.700, 3.103] | NOT_REPORTED | 70 |
 | B1p-OPT → P0-E1-Peak | ToU | 1.06 [-0.22, 2.30] | 8/10 | 70 |
-
-Median coincidence of cell peak with billed demand is 0.09 for P0-E1-Peak and 0.24 for B2, all-hours, n=70; CI and full win/tie/loss breakdown not reported (`reports/run4/facility_billing.md`, raw `ai_runs/run4/fac_grid_tnb/`). The 100-instance-pool ToU B2 → P0 effect is 1.93 kW [0.69, 3.07], n=70; the earlier peak-level and perfect-information effects are WITHDRAWN because their larger-pool CIs include zero (`ai_runs/run4_rt2/fac_{gen,tou}_1cell_n100`). Holiday-off-peak sensitivity gives 0.97 kW [-0.01, 1.91] for one cell and 3.13 [0.98, 5.20] for five, n=70, factory-clustered CI; raw `ai_runs/run4_rt2/`, source `reports/run4/facility_billing.md`. Holiday treatment is NOT_VERIFIED.
-
+D022 facility estimates use unsynchronised measured DS07 loads; holiday treatment remains NOT_VERIFIED. Source `runs/r7_d022_n100/summary.md`.
 Full factory-clustered comparisons, n=70 facility-months, 10 factories, 95% CI, SIM_DATA_PROFILE + unsynchronised MEASURED; General raw MyDrive/semiexpo/ai_runs/run4/fac_grid (sha256 6e669d46a861fe54), ToU raw `MyDrive/semiexpo/ai_runs/run4/fac_grid_tnb/facility_md.csv`; `reports/run4/facility_billing.md`. Factory ties/losses are not reported and must not be inferred from wins.
 
 | Baseline -> method | General kW [CI], factories won | ToU kW [CI], factories won |
@@ -340,77 +308,49 @@ Full factory-clustered comparisons, n=70 facility-months, 10 factories, 95% CI, 
 | B2 -> P0 | 1.89 [0.73, 3.02], 9/10 | 1.21 [0.41, 2.03], 7/10 |
 | P0 -> P0-E1-Peak | 0.23 [-0.11, 0.61], 4/10 | 0.52 [0.08, 0.96], 7/10; withdrawn as non-robust |
 | P0-E1-Peak -> ORACLE-E1-Peak | 0.22 [-0.02, 0.48], 7/10 | 0.59 [0.09, 1.03], 7/10; withdrawn as non-robust |
-
 100-pool results, same n and boundary, raw `ai_runs/run4_rt2/fac_{gen,tou}_1cell_n100`, `reports/run4/facility_billing.md`:
 
 | Baseline -> method | General kW [CI]; factories | ToU kW [CI]; factories |
 |---|---|---|
-| B2 -> P0-E1-Peak | 1.94 [1.12, 2.80]; 9/10 | 1.93 [0.69, 3.07]; 8/10 |
+| B2 -> P0-E1-Peak | 1.170 [0.414, 1.966]; NOT_REPORTED | 1.923 [0.700, 3.103]; NOT_REPORTED |
 | B1p-OPT -> P0-E1-Peak | 1.94 [0.57, 3.19]; 8/10 | 2.18 [0.98, 3.21]; 8/10 |
 | P0 -> P0-E1-Peak | 0.13 [-0.20, 0.48]; 6/10 | -0.00 [-0.30, 0.30]; 4/10 |
 | P0-E1-Peak -> ORACLE-E1-Peak | 0.38 [-0.11, 0.88]; 6/10 | -0.04 [-0.55, 0.48]; 4/10 |
 
 ## 9 Multi-cell
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
-Independent scheduling behind one meter; same boundary, n=70 and clustered CI as section 8. Raw `ai_runs/run4/fac_{gen,tou}_{3,5,10}cells`; source `reports/run4/facility_billing.md`.
+Independent scheduling; n=70 facility-months, factory-clustered 95% CI, SIM_DATA_PROFILE + unsynchronised MEASURED DS07; source `runs/r7_d022_n100/summary.md`.
 
 | Cells | Baseline → method | General MD reduction kW [95% CI] | ToU MD reduction kW [95% CI] |
 |---|---|---|---|
-| 1 | B2 → P0-E1-Peak | 2.12 [0.86, 3.32] | 1.73 [0.73, 2.68] |
-| 3 | B2 → P0-E1-Peak | 4.55 [2.59, 6.41] | 3.34 [1.07, 5.72] |
-| 5 | B2 → P0-E1-Peak | 5.99 [4.53, 7.41] | 5.11 [2.92, 7.42] |
-| 10 | B2 → P0-E1-Peak | 15.12 [11.48, 18.12] | 12.26 [9.14, 15.02] |
-
+| 1 | B2 -> P0-E1-Peak | 1.170 [0.414, 1.966] | 1.923 [0.700, 3.103] |
+| 3 | B2 -> P0-E1-Peak | 2.485 [0.391, 4.530] | 3.543 [1.961, 4.824] |
+| 5 | B2 -> P0-E1-Peak | 3.976 [1.687, 6.453] | 4.938 [2.758, 6.958] |
+| 10 | B2 -> P0-E1-Peak | 8.463 [6.890, 10.143] | 3.328 [1.483, 5.107] |
 Coordinated P0-BILL five-cell cases worsened billed demand against P0-E1-Peak; n=2, CI not reported, SIM_DATA_PROFILE + unsynchronised MEASURED, raw `ai_runs/run4/`, `reports/run4/facility_billing.md`. Multi-cell energy, feasibility and solver scalability are NOT_VERIFIED as matched summaries; monetary estimates are in section 11.
-
 P0-E1-Peak -> ORACLE-E1-Peak ToU reductions, same n, boundary and raw as above: 1 cell 0.59 [0.09, 1.03], 3 cells 0.01 [-0.95, 0.95], 5 cells 0.01 [-0.79, 0.87], 10 cells 1.91 [0.73, 3.02] kW; the one-cell result is withdrawn under the larger-pool test (`reports/run4/facility_billing.md`). Coordinated five-cell cases, P0-E1-Peak -> P0-BILL: 13.4 -> 19.2 and 17.8 -> 23.8/25.4 kW, approximately 23 kWh/month more; n=2, CI not reported, raw `ai_runs/run4/`, SIM_DATA_PROFILE + unsynchronised MEASURED (`reports/run4/facility_billing.md`).
 
 ## 10 Tariff validation
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 SOURCE_REPORTED, geographic counterfactuals, not actual DS07 bills. TNB schedule [official PDF](https://www.mytnb.com.my/tariff/PDF/Jadual%20Tarif%20Elektrik%20Semenanjung%20Jul%202025%20-%20Dis%202027.pdf), p.2: General “Setiap kilowatt permintaan maksimum sebulan”; ToU adds “semasa tempoh puncak”. General uses whole-month MD, ToU peak-period MD. The older registry's General peak-only entry is superseded (`reports/run4/facility_billing.md`, `reports/final/report_run4.md`). TNB's [MD page](https://www.tnb.com.my/commercial-industrial/maximum-demand/how-do-you-calculate-md-charge) verifies 30-minute MD (D018); alignment and public-holiday handling remain NOT_VERIFIED.
-
 MV General energy 0.2983 MYR/kWh, demand capacity 29.43 and network 59.84 MYR/kW/month; MV ToU energy peak/off-peak 0.3132/0.2723 MYR/kWh. TNB MV/HV schedule rates and peak window are VERIFIED against p.2 of the owner-supplied official PDF, SHA-256 e6634bbeec72c58c6d544c0d73953dda5616b742131453a73e889d307395a43e; holiday treatment is NOT documented. The older registry status is superseded. Source `reports/run4/tariff_registry.md`, `reports/run4/economics_run4.md`; source schedule `data/tariffs/sources/Tariff-TNB-pdf.pdf`; n/CI not applicable. Vietnam actual rates are NOT_VERIFIED pending exact page; [VN trial](https://www.evn.com.vn/d/vi-VN/news/Trien-khai-thu-nghiem-gia-ban-le-dien-hai-thanh-phan-tu-thang-102025-60-142-505112) is TRIAL_NOT_PAYABLE; [Singapore schedule](https://www.spgroup.com.sg/dam/jcr:ed6d35eb-7bb5-450c-8386-b61f0cc13142/Transmission%20Service%20Rate%20Schedule%20(effective%20from%201%20Jul%202026).pdf) contract/excess rates are 14.21/21.32 SGD/kW/month, SOURCE_REPORTED, table 9 (`reports/run4/tariff_registry.md`). Billing-engine test output path NOT_VERIFIED; incomplete calculations exclude charges listed in the registry.
 
 ## 11 Economics
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
-FIN-A has no energy value by physics; FIN-B adds software to existing shared hardware; FIN-C includes unscoped hardware (`docs/decisions.md` D017; `reports/run4/economics_run4.md`). The following FIN-B estimates use B2 → P0-E1-Peak, n=70 facility-months, SIM_DATA_PROFILE + unsynchronised MEASURED, assumed annualisation and FX; factory-clustered ranges; raw `ai_runs/run4/fin_fac_{gen,tou}_fx{0.21,0.24}/`. Known site CAPEX USD 4,220 is an estimate; installation, requalification and support are MISSING. Paybacks are optimistic, site NOT_VERIFIED.
+FIN-A has no energy value under the stated physics assumption; FIN-B adds software to existing shared hardware. FIN-B B2 -> P0, 10 cells, MV General gross USD 1,983/year [1,629, 2,361], payback 2.13 years; ToU USD 886/year [435, 1,321], payback 4.76 years; n=70 facility-months, factory-clustered 95% CI on benefit, payback CI not reported, DERIVED from SIM_DATA_PROFILE plus unsynchronised MEASURED DS07 and ASSUMED costs. Known CAPEX USD 4,220 only; OPEX, installation, integration and requalification MISSING. Source `runs/r7_d022_n100/summary.md`.
 
 | Cells | MV General annual USD [range] | General payback y | MV ToU annual USD [range] | ToU payback y |
 |---|---|---|---|---|
-| 1 | 484 [201, 755] | 8.7 | 430 [185, 663] | 9.8 |
-| 3 | 1,048 [608, 1,466] | 4.0 | 838 [284, 1,421] | 5.0 |
-| 5 | 1,388 [1,060, 1,707] | 3.0 | 1,288 [752, 1,851] | 3.3 |
-| 10 | 3,482 [2,662, 4,157] | 1.2 | 3,071 [2,310, 3,746] | 1.4 |
-
-General five-cell CAPEX ceilings for 3/5/10 years are USD 4,164/6,940/9,314, respectively; ten-cell USD 10,445/17,408/23,362. Ten-year ceiling is discounted. 10-y NPV at 8 % on known CAPEX (factory-clustered mean, raw `ai_runs/run4/fin_fac_{gen,tou}_fx0.21/clustered_summary.csv`): MV General 1/3/5/10 cells -972/+2,814/+5,094/+19,142 USD; MV ToU -1,334/+1,402/+4,421/+16,388 USD (OPTIMISTIC: missing costs excluded). Monthly savings = annual/12. FX sensitivity is in the raw CSVs; tariff, holiday, missing OPEX and site costs materially affect conclusions (`reports/run4/economics_run4.md`). Corrected: three cells reach a five-year (not three-year) payback on known CAPEX only (MV General 4.0 y, MV ToU 5.0 y); additional missing costs can extend the payback beyond that threshold (`reports/run4/economics_run4.md`, correction note).
-
-Complete published FIN-B rows below: B2 -> P0-E1-Peak, n=70, SIM_DATA_PROFILE + unsynchronised MEASURED, ASSUMED FX and annualisation, factory-clustered ranges; raw `ai_runs/run4/fin_fac_{gen,tou}_fx{0.21,0.24}/`, `reports/run4/economics_run4.md`. CAPEX ceilings in USD; 10-year ceiling discounted. Missing costs and source inconsistencies above apply.
-
-| Tariff; cells | Annual USD [range] | 3 / 5 / 10-year ceiling USD | Payback years |
-|---|---|---|---|
-| MV General; 1 | 484 [201, 755] | 1,452 / 2,421 / 3,248 | 8.7 |
-| MV General; 3 | 1,048 [608, 1,466] | 3,145 / 5,241 / 7,034 | 4.0 |
-| MV General; 5 | 1,388 [1,060, 1,707] | 4,164 / 6,940 / 9,314 | 3.0 |
-| MV General; 10 | 3,482 [2,662, 4,157] | 10,445 / 17,408 / 23,362 | 1.2 |
-| MV ToU; 1 | 430 [185, 663] | 1,290 / 2,150 / 2,886 | 9.8 |
-| MV ToU; 3 | 838 [284, 1,421] | 2,514 / 4,189 / 5,622 | 5.0 |
-| MV ToU; 5 | 1,288 [752, 1,851] | 3,863 / 6,438 / 8,641 | 3.3 |
-| MV ToU; 10 | 3,071 [2,310, 3,746] | 9,214 / 15,356 / 20,608 | 1.4 |
-| HV General; 10 | 1,305 [1,019, 1,541] | 3,916 / 6,527 / 8,759 | 3.2 |
-| HV ToU; 10 | 1,494 [1,142, 1,805] | 4,481 / 7,468 / 10,022 | 2.8 |
-
-HV smaller-cell results are not tabulated in the source; `ai_runs/run4/fin_fac_{gen,tou}_fx{0.21,0.24}/clustered_summary.csv` requires retrieval. FIN-C hardware CAPEX, installation, qualification and support OPEX are MISSING; FIN-A value is bounded by the in-rack physics assumption (`docs/decisions.md`, `reports/run4/economics_run4.md`).
+| 1 | 271 [101, 450] | 15.57 | 477 [178, 766] | 8.84 |
+| 3 | 583 [112, 1043] | 7.24 | 888 [501, 1201] | 4.75 |
+| 5 | 934 [419, 1491] | 4.52 | 1244 [711, 1738] | 3.39 |
+| 10 | 1983 [1629, 2361] | 2.13 | 886 [435, 1321] | 4.76 |
+Updated cost sensitivity and NPV assumptions: `reports/run4/roi_conditions.md`; DERIVED, B2 -> P0, n=10 factory clusters, site applicability NOT_VERIFIED.
+D022 MV results are shown above; other tariff and FX results require reconciliation against the corrected run.
 
 ## 12 Contribution decomposition
 
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 Values below are paired reductions with 95% CI, SIM_DATA_PROFILE, not additive: subsets, information, objectives and tardiness differ; topology-only attribution and raw reconciliation NOT_VERIFIED. Source `reports/run4/contribution_decomposition.md`; raw `MyDrive/semiexpo/ai_runs/v2_flex025_n100.csv`.
 
 | Layer and baseline | n | Mean reduction kWh [95% CI] |
@@ -419,34 +359,16 @@ Values below are paired reductions with 95% CI, SIM_DATA_PROFILE, not additive: 
 | Static scheduling B2 → B3 | 99 | 0.218 [0.189, 0.248] |
 | Rolling B3 → P0 | 99 | 0.018 [0.009, 0.028] |
 | Topology B1p-OPT → B2 | — | NOT_VERIFIED: scheduling also changes |
-
 Peak and billing contributions are joint E1/peak and facility effects, not isolated additive benefits; see sections 8–9. AI energy benefit is not demonstrated: P0 → P5s -0.004 kWh [-0.010, 0.004], SIM_DATA_PROFILE, n=100, raw `MyDrive/semiexpo/ai_runs/run3/v2_p5/results.csv` (`reports/run3/ai_run3.md`). AI-BILL completed: NO-GO (learned forecast +0.10 kW [0.00, +0.30] vs historical profile, -0.84 [-2.70, +1.31] vs P0-E1-Peak; section 5, D020); no AI adoption claim.
 
+## Safety closure (D022)
 
-Run 4 default P0 had 1/100 modeled AFE-shortfall violations: `v2_test_n10_s62`, one step, 0.259 kWh (SIM_DATA_PROFILE; `MyDrive/semiexpo/ai_runs/run4_rt2/v2_e1_peak100/results.csv`, sha256 57cd90452ba6e187). D021 verification (`MyDrive/semiexpo/ai_runs/run4/v2_safe_p0`; `reports/run3/e1_electrical_constraints.md`, Safety closure) reports 99/100 violation-free and zero unscreened fallbacks. FIFO is screened before execution; s62 remains a hardware-protection case. Industrial protection and site acceptance remain NOT_VERIFIED.
-
-## Safety closure (D021): fallback screening and the residual P0 violation (Colab runtime 1, Drive `ai_runs/run4/v2_safe_p0`, `v2_safe_chk*`)
-Changes (src/regenate/evaluation/v2_campaign.py `safe_initial`, `--plan_prm`): rolling P0 now starts from, and falls back to, a recipe-based
-one-shot MILP that satisfies the E1 hard limits; fallback chain = MILP with planning margin (AFE 18 kW) -> MILP with the hard limits (20 kW) ->
-FIFO screened on the recipe profiles with the hard limits (`fifo_screened_ok` / `fifo_screened_FAIL` recorded). FIFO is never executed
-unscreened. Scoring always uses the hard limits (AFE 20 kW, bus 32 kW, step 10 kW).
-| Run (n = 100, P0-E1-Peak) | violations | initial plan | energy vs previous P0 | peak vs previous P0 | tardiness vs previous P0 |
-|---|---|---|---|---|---|
-| previous (FIFO start, no margin), `run4_rt2/v2_e1_peak100` | 1 (s62) | FIFO | - | - | - |
-| safety fix (MILP-E1 start, plan margin 18 kW), `run4/v2_safe_p0` | 1 (s62) | 99 milp_e1, 1 FIFO (s53, MILP infeasible; later screened ok) | -0.0017 kWh | -0.149 kW | +0.010 h |
-Residual: instance v2_test_n10_s62 keeps 1 AFE-shortfall step (0.26 kWh, peak 20.62 kW) with planning margins 18, 17 and 16 kW alike; the plan
-is feasible on the recipe, the shortfall comes from the true cycles deviating from the recipe (the ORACLE, which knows the true cycles,
-has 0 violations). No recipe-based plan can guarantee it; it is a hardware-protection case (AFE current limit / station derating) and is
-listed as a residual risk for site acceptance. Simulation acceptance: 99/100 instances violation-free, 0 unscreened fallbacks.
+D022 P0 has 0/100 recorded 15-min violations; B2 has 7 steps in 5/100 instances; 1-min AFE short affects P0 22/100 and B2 49/100; CI not reported, SIM_DATA_PROFILE / DERIVED, source `runs/r7_d022_n100/summary.md`. P0 starts: 99 milp_e1 and 1 fifo_screened_ok, no unscreened fallback. Independent protection remains mandatory.
 
 ## 13 Industrial applicability
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 D018 fixes the reference as a Chroma 17020-type regenerative battery module cycling cell, rated 48 kW/cell; DS06 assumes 8 stations, 25 modules/station at 0.24 kW/module, 20 kW AFE, 32 kW link and 10 kW step. These are ASSUMED simulation settings, not vendor specifications; baseline and CI not applicable, n not applicable (`docs/decisions.md`, D007/D018; `reports/final/report_run4.md`; raw configuration binding NOT_VERIFIED). Chroma documents independent charge/discharge channels, reuse to charging channels or mains, recipes and protection (VENDOR_REPORTED; `reports/run4/vendor_reference.md`). Internal bus topology, external access and scheduling rights are NOT_VERIFIED.
-
 Bidirectional DC-DC, battery-emulator, power-module cycling, storage and EV power-conversion testing are conditional transfer candidates. Each needs independently timed residual source and sink at the station boundary after local reuse; a bidirectional DUT alone is insufficient. Converter burn-in has no residual under the D001 assumptions (`reports/run4/industrial_use_case_matrix.md`; `docs/decisions.md`). Site validation needs synchronized signed station and facility metering, movable start windows, converter curves, vendor interface rights, quality records, tariffs, protection study and costs (`reports/run4/mentor_data_request.md`). Semiconductor applicability and site acceptance remain NOT_VERIFIED.
-
 
 | Candidate | Eligibility and missing evidence |
 |---|---|
@@ -457,17 +379,12 @@ Bidirectional DC-DC, battery-emulator, power-module cycling, storage and EV powe
 | Energy-storage module testing | Conditional; boundary traces, actual equipment and reuse needed. |
 | EV power conversion | Conditional; net phases, topology and test constraints needed. |
 | Converter burn-in | Ineligible under D001 assumptions; measured exceptions require review. |
-
 Source and boundary: `reports/run4/industrial_use_case_matrix.md`, `docs/target_cell_spec.md`; site NOT_VERIFIED; vendor descriptions VENDOR_REPORTED.
 
 ## 14 Product readiness
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 The software-first deployment paths are FIN-A existing regen-to-AC, FIN-B existing compatible shared-energy infrastructure, and FIN-C full retrofit; FIN-B is preferred subject to site evidence (`docs/decisions.md`, D009/D018). The default is P0-E1-Peak with independent protection and twin screening; forecasting is advisory (`docs/decisions.md`, D006/D010/D012). Ledger, scheduler and simulation are documented in `src/regenate/electrical/ledger.py`, `src/regenate/optimization/milp.py`, `src/regenate/optimization/rolling.py`, and `src/regenate/simulation/replay.py` (`reports/run3/metric_audit_v3.md`). The file-backed dashboard provides facility load, tariff inputs, monthly charge estimates, FIN comparison and Markdown export; no live integration is established (`reports/run4/demonstrator_v2.md`). Dashboard screenshots are reported at `reports/run4/screenshots/` (final figure status in part 1); independent local inspection NOT_VERIFIED.
-
 Offline demonstration: pipeline versus B1, n=1, net grid 10.086 versus 13.972 kWh, peak 13.429 versus 13.977 kW, equal tardiness 0 h, 10 completed jobs each and zero reported violations; CI unavailable, SIM_DATA_PROFILE. The source report has no exact raw-result path, so raw binding is NOT_VERIFIED (`reports/run3/demonstrator.md`). Failure injection reports invalid forecasts fall back to nominal and rejection executes FIFO; its test output is `runs/run3/fail/pytest_fail2_run2.log`, SIM_ASSUMED_PROFILE (`reports/run3/failure_injection_v2.md`). Solver stage status and missing gaps, matching, and dynamic protection remain unresolved (`reports/run3/metric_audit_v3.md`, `reports/final/report_run4.md`).
-
 
 | Failure scenario | Simulation behavior and raw evidence |
 |---|---|
@@ -475,19 +392,13 @@ Offline demonstration: pipeline versus B1, n=1, net grid 10.086 versus 13.972 kW
 | Invalid AI / exception | Nominal fallback matched P0; `runs/run3/fail/ai_invalid.json`. |
 | Nonfinite AI power | Finite nominal fallback; `runs/run3/fail/ai_nan.json`. |
 | Engineer rejects | Initial FIFO executed; `runs/run3/fail/engineer_reject_all.json`. |
-
 Boundary SIM_ASSUMED_PROFILE; `reports/run3/failure_injection_v2.md`. These checks do not establish physical safety.
 
 ## 15 Scientific evidence
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
-Reconciliation (SIM_DATA_PROFILE): baselines are matched by instance within each file; P0 rows match across the diagnostic and Run 3 forecast files. In the Run 2 ladder B3 has one infeasible tardiness-stage instance (99/100 optimal); flex 1.0 has time-limit incumbents for ORACLE 17/26 and B3 18/26, so the reported oracle saving is a lower bound, not a certified optimum: MyDrive/semiexpo/ai_runs/v2_flex1/results.csv (sha256 43b3f53afd3a6284). Rolling P0 has higher mean tardiness than one-shot methods (0.18?0.25 h versus 0.105?0.174 h); energy comparisons are not equal-production unless an equal-tardiness subset is stated. In the merged E1 run B2 has 13/100 violations, P0 1/100, and optimized one-shot 0; PQd has 2/100: MyDrive/semiexpo/ai_runs/run4/v2_wpc_gated (sha256 f346ca242945923d), MyDrive/semiexpo/ai_runs/run4_rt2/v2_e1_peak100/results.csv (sha256 57cd90452ba6e187).
-
+D022 comparisons use corrected binning and the D021 planning margin; production outcomes differ. D022 P0 has 0/100 recorded 15-min violations; B2 has 7 steps in 5/100 instances; 1-min AFE short affects P0 22/100 and B2 49/100; CI not reported, SIM_DATA_PROFILE / DERIVED, source `runs/r7_d022_n100/summary.md`. P0 starts: 99 milp_e1 and 1 fifo_screened_ok, no unscreened fallback. Independent protection remains mandatory.
 DS06 replays measured DS05 battery cycles with assumed scaling and timing: SIM_DATA_PROFILE, not semiconductor-site data. The diagnostic uses seeds 0–99, n=100, paired bootstrap 95% intervals and Drive raw results `MyDrive/semiexpo/ai_runs/run3/v2_diag/results.csv`; manifest binding MyDrive/semiexpo/ai_runs/run3/v2_diag/results.csv (sha256 4a8d6b74b0c8a154) (`reports/run3/root_cause_analysis.md`, `reports/run3/metric_audit_v3.md`). Facility studies use factory-clustered paired bootstrap intervals on unsynchronized MEASURED DS07 and SIM_DATA_PROFILE cells; exact campaign paths `ai_runs/run4/fac_{gen,tou}_{3,5,10}cells` and `MyDrive/semiexpo/ai_runs/run4/fac_grid_tnb/` (`reports/final/report_run4.md`).
-
 Negative evidence includes station AI energy and production failures, monitoring failure, no stable P0-BILL gain and withdrawn larger-pool effects; AI-BILL is NO-GO (section 5, D020; raw `MyDrive/semiexpo/ai_runs/run4_final_summary.md`) (`reports/final/report_run4.md`, `docs/handoff_run4.md`). The metric audit identifies incomplete raw reconciliation, possible pairing collapse, unequal tardiness and planning constraints, incomplete solver status and one-shot versus rolling oracle differences; no site savings, safety, FPY or water outcome is established (`reports/run3/metric_audit_v3.md`).
-
 
 | Diagnostic method | Result versus P0, kWh saved [paired 95% CI] | Evidence |
 |---|---|---|
@@ -497,7 +408,6 @@ Negative evidence includes station AI energy and production failures, monitoring
 | P1* | -0.005 [-0.017, 0.007] | same raw file |
 | P2* | 0.000 [-0.009, 0.009] | same raw file |
 | P3* / P4* | -0.009 [-0.022, 0.003] | same raw file |
-
 All rows: n=100, SIM_DATA_PROFILE; perfect-information diagnostics are not deployable. Tardiness differs between methods; causal matching is NOT_VERIFIED (`reports/run3/root_cause_analysis.md`, `reports/run3/metric_audit_v3.md`).
 
 | Learned / information method | Energy saved versus P0, kWh [paired 95% CI] | Result |
@@ -509,16 +419,14 @@ All rows: n=100, SIM_DATA_PROFILE; perfect-information diagnostics are not deplo
 | PQ ungated | -0.045 [-0.066, -0.026] | FAIL |
 | PQ* perfect cycle ratios | 0.008 [-0.007, 0.022] | not significant |
 | TR_Q perfect queued profiles | 0.049 [0.035, 0.064] | diagnostic ceiling |
-
 All rows: n=100, SIM_DATA_PROFILE, `reports/run3/ai_run3.md`; raw MyDrive/semiexpo/ai_runs/run3/v2_p5 (sha256 08e1bf44), MyDrive/semiexpo/ai_runs/run3/v2_pq_gated (sha256 9a345636), MyDrive/semiexpo/ai_runs/run3/v2_pq_ungated (sha256 17331443), MyDrive/semiexpo/ai_runs/run3/v2_pqd (sha256 42be5793), MyDrive/semiexpo/ai_runs/run3/v2_pqstar (sha256 0b3e7234). Production AI and automated monitoring also failed their downstream gates (`reports/run4/ai_production_planning.md`, `reports/run4/ai_monitoring.md`; raw monitoring `MyDrive/semiexpo/ai_runs/run4/monitor/`).
 
 ## 16 Visualization index
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 Earlier index-only figure statuses are superseded by the final status table below. Drive-generated figures have not been independently retrieved locally.
 
 ### Final figure status (Colab rerun 2026-11-25; files on Drive `MyDrive/semiexpo/ai_runs/run4/figures/` PNG+PDF+SVG+provenance JSON)
+
 | Figure | Status | Note |
 |---|---|---|
 | F01, F02, F11 | MISSING | no matched per-sample prediction export for the Run 2 power forecaster in the collected inputs |
@@ -529,14 +437,10 @@ Earlier index-only figure statuses are superseded by the final status table belo
 | F21, F22, F24, F25, F27, F28, F30, F32 | GENERATED | SIM_DATA_PROFILE (+ MEASURED DS07 for F27/F28/F30) |
 | F26 | BLOCKED | facility background differs between the General and ToU MD rules in the collected files |
 Dashboard screenshots (16 pages, headless Chromium via Playwright): reports/run4/screenshots/ (local repo).
-
-
-Run 4 default P0 had 1/100 modeled AFE-shortfall violations: `v2_test_n10_s62`, one step, 0.259 kWh (SIM_DATA_PROFILE; `MyDrive/semiexpo/ai_runs/run4_rt2/v2_e1_peak100/results.csv`, sha256 57cd90452ba6e187). D021 verification (`MyDrive/semiexpo/ai_runs/run4/v2_safe_p0`; `reports/run3/e1_electrical_constraints.md`, Safety closure) reports 99/100 violation-free and zero unscreened fallbacks. FIFO is screened before execution; s62 remains a hardware-protection case. Industrial protection and site acceptance remain NOT_VERIFIED.
+D022 P0 has 0/100 recorded 15-min violations; B2 has 7 steps in 5/100 instances; 1-min AFE short affects P0 22/100 and B2 49/100; CI not reported, SIM_DATA_PROFILE / DERIVED, source `runs/r7_d022_n100/summary.md`. P0 starts: 99 milp_e1 and 1 fifo_screened_ok, no unscreened fallback. Independent protection remains mandatory.
 
 ## 17 Mentor compliance
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 Statuses below are inherited concept-level assessments, not fresh passes; each evidence source and gap is documented in `reports/run4/mentor_compliance_run4.md`. PASS is a documentation/decision assessment, with raw-run path NOT_VERIFIED except where identified below; it does not authorize deployment.
 
 | ID | Requirement | Status | Remaining gap |
@@ -559,7 +463,6 @@ Statuses below are inherited concept-level assessments, not fresh passes; each e
 | M16 | Investment case | BLOCKED | Real costs and site contract missing  Evidence: `reports/run4/economics_run4.md`. |
 
 ## 18 Final decisions
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
 
 | Decision | Disposition |
@@ -585,7 +488,6 @@ Simulation acceptance is limited to the stated evidence and gates; industrial si
 | D019 | Freeze architecture and reference AFE 20 / bus 32 kW; candidate AFE 20 / bus 16 kW; M12 FAIL. |
 | D020 | AI-BILL NO-GO; retain AI for ETA and advisory. |
 | D021 | Freeze architecture; E1-screened nominal fallback and AFE margin; simulation verification completed with residual s62 protection case. |
-
 Source: `docs/decisions.md`; D018 cell range is ASSUMED deployment scenario, baseline and n/CI not applicable, raw site binding NOT_VERIFIED.
 
 | Gate | Status | Evidence and boundary |
@@ -602,35 +504,33 @@ Source: `docs/decisions.md`; D018 cell range is ASSUMED deployment scenario, bas
 | G10 Facility billing | PARTIAL | `reports/run4/facility_billing.md`; SIM_DATA_PROFILE + MEASURED unsynchronized. |
 | G11 Economics | PARTIAL | `reports/run4/economics_run4.md`; ASSUMED costs, site NOT_VERIFIED. |
 | G12 Site acceptance | BLOCKED | `reports/run4/mentor_data_request.md`; SHADOW_SITE NOT_VERIFIED. |
-
 Gate statuses are inherited assessments, not fresh validation (`reports/run4/mentor_compliance_run4.md`).
 
 ## 19 Research novelty
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 Prior work includes the CMC hybrid flow-shop scheduling baseline; vendor equipment already offers regeneration and channel reuse (`CLAUDE.md`, `reports/run4/vendor_reference.md`). The incremental proposal combines production-constrained coordination, explicit M0 accounting, electrical screening and facility billing evaluation; it is a system integration and evaluation, not a claim to invent regenerative hardware or vendor reuse (`reports/run4/contribution_decomposition.md`, `docs/decisions.md`). Shared-link results combine topology and optimization; isolated topology and software effects are NOT_VERIFIED. AI has no demonstrated downstream energy or peak benefit, and no site, fab-wide, water or safety claim is supported (`reports/final/report_run4.md`). The requested `reports/sources` directory is MISSING locally; a complete prior-art comparison and novelty against all publications remain NOT_VERIFIED.
 
 ## 20 Executive summary
-
 Simulation acceptance is limited to the stated evidence and gates; industrial site acceptance has not been performed.
-
 The following are reported results, not independently reconciled site outcomes. Each interval is a 95% CI; differences are not additive. Drive raw bindings are listed in `docs/raw_binding_manifest.md`.
 
 | Achievement / comparison | Mean and CI; n; boundary; raw path |
 |---|---|
-| B1 to P0-E1-Peak energy | 3.077 kWh [2.967, 3.186]; n=100; SIM_DATA_PROFILE; `ai_runs/run4_rt2/v2_e1_peak100` (`reports/final/report_run4.md`) |
-| B1 to P0-E1-Peak peak | 4.54 kW [3.76, 5.31]; n=100; SIM_DATA_PROFILE; `ai_runs/run4_rt2/v2_e1_peak100` (`reports/final/report_run4.md`) |
-| B2 to P0 energy | 0.160 kWh [0.080, 0.229]; n=100; SIM_DATA_PROFILE; `ai_runs/run4_rt2/v2_e1_peak100` (`reports/final/report_run4.md`) |
-| B1p-OPT to ORACLE | 1.094 kWh [1.037, 1.148]; n=100; SIM_DATA_PROFILE; `MyDrive/semiexpo/ai_runs/run3/v2_diag/results.csv` (`reports/run3/root_cause_analysis.md`) |
+| B1 to P0-E1-Peak energy | 2.883 kWh/instance [2.776, 2.989]; n=100; SIM_DATA_PROFILE; `runs/r7_d022_n100/summary.md` |
+| B1 to P0-E1-Peak peak | 4.144 kW [3.451, 4.835]; n=100; SIM_DATA_PROFILE; `runs/r7_d022_n100/summary.md` |
+| B2 to P0 energy | 0.212 kWh/instance [0.167, 0.255]; n=100; SIM_DATA_PROFILE; `runs/r7_d022_n100/summary.md` |
+| B1p-OPT to ORACLE | 1.028 kWh/instance [0.975, 1.080]; n=100; SIM_DATA_PROFILE; `runs/r7_d022_n100/summary.md` |
 | P0 to rolling truth | 0.094 kWh [0.077, 0.112]; n=100; SIM_DATA_PROFILE; same Drive path (`reports/run3/root_cause_analysis.md`) |
 | P0 to queued truth | 0.049 kWh [0.035, 0.064]; n=100; SIM_DATA_PROFILE; same Drive path (`reports/run3/root_cause_analysis.md`) |
 | P0 to running truth | 0.024 kWh [0.013, 0.037]; n=100; SIM_DATA_PROFILE; same Drive path (`reports/run3/root_cause_analysis.md`) |
-| B2 to P0 facility demand, General, 5 cells | 5.99 kW [4.53, 7.41]; n=70 facility-months; SIM_DATA_PROFILE + MEASURED unsynchronized; MyDrive/semiexpo/ai_runs/run4/fac_gen_5cells (sha256 1263d44d) (`reports/final/report_run4.md`) |
-| B2 to P0 facility demand, ToU, 5 cells | 5.11 kW [2.92, 7.42]; n=70 facility-months; same boundary, MyDrive/semiexpo/ai_runs/run4/fac_tou_5cells (sha256 53e74ab0) (`reports/final/report_run4.md`) |
-| B2 to P0 facility demand, General, 10 cells | 15.12 kW [11.48, 18.12]; n=70 facility-months; same boundary, MyDrive/semiexpo/ai_runs/run4/fac_gen_10cells (sha256 7d0bf4f6) (`reports/final/report_run4.md`) |
-
+| B2 to P0 facility demand, General, 5 cells | 3.976 [1.687, 6.453] kW; n=70 facility-months; SIM_DATA_PROFILE + unsynchronised MEASURED; factory-clustered 95% CI; `runs/r7_d022_n100/summary.md` |
+| B2 to P0 facility demand, ToU, 5 cells | 4.938 [2.758, 6.958] kW; n=70 facility-months; SIM_DATA_PROFILE + unsynchronised MEASURED; factory-clustered 95% CI; `runs/r7_d022_n100/summary.md` |
+| B2 to P0 facility demand, General, 10 cells | 8.463 [6.890, 10.143] kW; n=70 facility-months; SIM_DATA_PROFILE + unsynchronised MEASURED; factory-clustered 95% CI; `runs/r7_d022_n100/summary.md` |
 Five principal weaknesses: site evidence absent; baseline matching and raw reconciliation incomplete; learned scheduling benefit failed; electrical protection and vendor access unvalidated; economics omit material site costs (`reports/final/report_run4.md`). Conditional GO for simulation and shadow preparation; NO-GO for site deployment and automatic station AI scheduling. Remaining work: reconcile remaining claims and production comparability, obtain site/mentor evidence and complete protection and economic qualification (`docs/handoff_run4.md`, `reports/run4/mentor_data_request.md`).
+D022 P0 has 0/100 recorded 15-min violations; B2 has 7 steps in 5/100 instances; 1-min AFE short affects P0 22/100 and B2 49/100; CI not reported, SIM_DATA_PROFILE / DERIVED, source `runs/r7_d022_n100/summary.md`. P0 starts: 99 milp_e1 and 1 fifo_screened_ok, no unscreened fallback. Independent protection remains mandatory.
 
+Superseded (padded binning): archived B2 -> P0 was 0.160 kWh/instance and 3.66 kW; 10-cell General / ToU billed MD was 15.12 / 12.26 kW; n=100 cell instances / 70 facility-months, SIM_DATA_PROFILE + unsynchronised MEASURED, CI and details: `runs/r7_d022_n100/summary.md`. The correction also changes the P0 planning margin.
 
-Run 4 default P0 had 1/100 modeled AFE-shortfall violations: `v2_test_n10_s62`, one step, 0.259 kWh (SIM_DATA_PROFILE; `MyDrive/semiexpo/ai_runs/run4_rt2/v2_e1_peak100/results.csv`, sha256 57cd90452ba6e187). D021 verification (`MyDrive/semiexpo/ai_runs/run4/v2_safe_p0`; `reports/run3/e1_electrical_constraints.md`, Safety closure) reports 99/100 violation-free and zero unscreened fallbacks. FIFO is screened before execution; s62 remains a hardware-protection case. Industrial protection and site acceptance remain NOT_VERIFIED.
+## D022 correction
+
+B1 -> P0: 2.883 kWh/instance [2.776, 2.989] and 4.144 kW [3.451, 4.835]; B2 -> P0: 0.212 kWh/instance [0.167, 0.255] and 3.473 kW [2.806, 4.128]; paired 95% CI, n=100, SIM_DATA_PROFILE. P0 tardiness is +0.050 h [0.016, 0.090] vs B2; equal production NOT_VERIFIED. Source: `runs/r7_d022_n100/summary.md`. At 1 min B2 -> P0 is -0.047 kWh/instance [-0.205, 0.089] and 1.835 kW [1.204, 2.446], paired 95% CI, n=100, DERIVED from SIM_DATA_PROFILE; energy benefit is not established. Source: `runs/r7_d022_n100/summary.md`. B2 -> P0, 10 cells: General 8.463 kW [6.890, 10.143], ToU 3.328 kW [1.483, 5.107], factory-clustered 95% CI, n=70 facility-months, DERIVED from SIM_DATA_PROFILE plus unsynchronised MEASURED DS07; source `runs/r7_d022_n100/summary.md`. FIN-B B2 -> P0, 10 cells, MV General gross USD 1,983/year [1,629, 2,361], payback 2.13 years; ToU USD 886/year [435, 1,321], payback 4.76 years; n=70 facility-months, factory-clustered 95% CI on benefit, payback CI not reported, DERIVED from SIM_DATA_PROFILE plus unsynchronised MEASURED DS07 and ASSUMED costs. Known CAPEX USD 4,220 only; OPEX, installation, integration and requalification MISSING. Source `runs/r7_d022_n100/summary.md`. Corrected binning and the D021 P0 planning margin changed together.

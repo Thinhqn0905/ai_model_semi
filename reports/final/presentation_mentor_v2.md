@@ -1,5 +1,4 @@
 # Mentor presentation storyline
-
 Boundaries: SIM_DATA_PROFILE uses DS05 battery-cycle shapes with assumed scaling and timing; MEASURED facility backgrounds are unsynchronised. Site applicability and outcomes are NOT_VERIFIED. Intervals are paired 95% CIs unless specified. Sources accompany each result.
 
 ## Main: ReGenATE coordinates existing regeneration
@@ -15,7 +14,7 @@ Visual: dashboard P04.
 Speaker note: The deterministic optimizer proposes schedules; independent protection remains in control. Source: reports/run4/shadow_mode_protocol.md.
 
 ## Main: Safety and production first
-- Archived P0 scoring: 99/100 instances without recorded violations, SIM_DATA_PROFILE; this is not safety validation. Source: reports/run4/production_parity.md.
+- D022 P0 has 0/100 recorded 15-min violations; B2 has 7 steps in 5/100 instances; 1-min AFE short affects P0 22/100 and B2 49/100; CI not reported, SIM_DATA_PROFILE / DERIVED, source `runs/r7_d022_n100/summary.md`. P0 starts: 99 milp_e1 and 1 fifo_screened_ok, no unscreened fallback. Independent protection remains mandatory.
 - In the separate s62 recheck, padded DC demand was 21.04 kW vs 20 kW DC limit; conserving scoring gives 19.23 kW and 1-min scoring 27.28 kW, n=2 instances, DERIVED from SIM_DATA_PROFILE. Source: reports/run4/d022_resolution.md.
 - Engineer approval and independent hardware protection are mandatory; actual protection and FPY are NOT_VERIFIED.
 Visual: dashboard P06.
@@ -36,16 +35,14 @@ Visual: dashboard P03.
 Speaker note: The combined comparison is not a software-only or AI effect.
 
 ## Main: Cell energy and peak depend on resolution
-- Archived padded B1 -> P0: 3.077 [2.970, 3.185] kWh/instance and 4.545 [3.742, 5.317] kW peak, n=100, SIM_DATA_PROFILE; unequal tardiness. Source: reports/final/claims_ledger_mentor.md.
-- Conserving 15-min B1 -> P0: 2.872 [2.710, 3.037] kWh/instance and 4.145 [3.141, 5.160] kW; 1-min: 2.441 [2.257, 2.634] kWh/instance and 5.209 [3.697, 6.819] kW, n=50, DERIVED from SIM_DATA_PROFILE. Source: reports/run4/d022_resolution.md.
+- B1 -> P0: 2.883 kWh/instance [2.776, 2.989] and 4.144 kW [3.451, 4.835]; B2 -> P0: 0.212 kWh/instance [0.167, 0.255] and 3.473 kW [2.806, 4.128]; paired 95% CI, n=100, SIM_DATA_PROFILE. P0 tardiness is +0.050 h [0.016, 0.090] vs B2; equal production NOT_VERIFIED. Source: `runs/r7_d022_n100/summary.md`. At 1 min B2 -> P0 is -0.047 kWh/instance [-0.205, 0.089] and 1.835 kW [1.204, 2.446], paired 95% CI, n=100, DERIVED from SIM_DATA_PROFILE; energy benefit is not established. Source: `runs/r7_d022_n100/summary.md`.
 - Unmet AFE demand can lower recorded energy; equivalent service and site savings are NOT_VERIFIED.
 Visual: dashboard P03.
-Speaker note: Rescoring retains archived schedules and does not re-optimize them.
+Speaker note: Corrected binning and the D021 planning margin both changed.
 
 ## Main: Scheduling increment and production
-- Archived padded B2 -> P0: 0.160 [0.081, 0.227] kWh/instance and 3.663 [2.934, 4.374] kW, n=100, SIM_DATA_PROFILE; unequal tardiness. Source: reports/final/claims_ledger_mentor.md.
-- Conserving 15-min B2 -> P0: 0.166 [0.089, 0.228] kWh/instance and 3.366 [2.422, 4.332] kW; 1-min: -0.173 [-0.492, 0.076] kWh/instance and 1.796 [0.889, 2.655] kW, n=50, DERIVED from SIM_DATA_PROFILE. Source: reports/run4/d022_resolution.md.
-- P0 minus B2 tardiness +0.041 [0.013, 0.076] h/instance and makespan +0.345 [0.265, 0.425] h/instance, n=100, SIM_DATA_PROFILE. Source: reports/run4/production_parity.md.
+- At 1 min B2 -> P0 is -0.047 kWh/instance [-0.205, 0.089] and 1.835 kW [1.204, 2.446], paired 95% CI, n=100, DERIVED from SIM_DATA_PROFILE; energy benefit is not established. Source: `runs/r7_d022_n100/summary.md`.
+- P0 minus B2 tardiness +0.050 h/instance [0.016, 0.090], paired 95% CI, n=100, SIM_DATA_PROFILE; source `runs/r7_d022_n100/summary.md`.
 Visual: dashboard P03.
 Speaker note: Shared-DC incremental energy benefit is not established; production parity requires validation.
 
@@ -56,14 +53,14 @@ Visual: dashboard P05.
 Speaker note: Improved prediction does not establish energy or production benefit.
 
 ## Main: Facility demand is a counterfactual
-- B2 -> P0-E1-Peak, 10 cells: General 15.12 [11.48, 18.12] kW and ToU 12.26 [9.14, 15.02] kW billed demand reduction, n=70 facility-months, factory-clustered 95% CI; DERIVED from SIM_DATA_PROFILE plus unsynchronised MEASURED DS07 (subject to D022 correction). Source: reports/run4/facility_billing.md.
+- B2 -> P0, 10 cells: General 8.463 kW [6.890, 10.143], ToU 3.328 kW [1.483, 5.107], factory-clustered 95% CI, n=70 facility-months, DERIVED from SIM_DATA_PROFILE plus unsynchronised MEASURED DS07; source `runs/r7_d022_n100/summary.md`.
 - These are tariff scenarios, not site bills; actual tariff and synchronized performance NOT_VERIFIED.
 Visual: dashboard P07.
 Speaker note: The simulated cells and facility backgrounds were not recorded together.
 
 ## Main: ROI is conditional
-- Known CAPEX estimate USD 4,220; General tariff payback about 1.2 years for 10 cells, n=70 facility-months, DERIVED from SIM_DATA_PROFILE plus unsynchronised MEASURED and ASSUMED costs (subject to D022 correction). Source: reports/run4/roi_conditions.md.
-- With USD 2,000 extra CAPEX and USD 500/year support, payback is 2.09 years under the same 10-cell General scenario; DERIVED and ASSUMED, n=10 factory clusters (subject to D022 correction). Source: reports/run4/roi_conditions.md.
+- FIN-B B2 -> P0, 10 cells, MV General gross USD 1,983/year [1,629, 2,361], payback 2.13 years; ToU USD 886/year [435, 1,321], payback 4.76 years; n=70 facility-months, factory-clustered 95% CI on benefit, payback CI not reported, DERIVED from SIM_DATA_PROFILE plus unsynchronised MEASURED DS07 and ASSUMED costs. Known CAPEX USD 4,220 only; OPEX, installation, integration and requalification MISSING. Source `runs/r7_d022_n100/summary.md`.
+- With USD 2,000 extra CAPEX and USD 500/year support, General payback is 4.20 years for 10 cells, n=10 factory clusters, DERIVED / ASSUMED, CI not reported; source `reports/run4/roi_conditions.md`.
 - Installation, integration, requalification, support and any additional hardware costs are missing; site ROI NOT_VERIFIED.
 Visual: dashboard P07.
 Speaker note: Sensitivity is illustrative, not a complete investment case.
@@ -76,7 +73,7 @@ Visual: dashboard P08.
 Speaker note: The shadow system logs recommendations and never controls equipment.
 
 ## Backup: Timing and AFE sensitivity
-- P0 AFE short instances: 0/50 at conserving 15-min versus 12/50 at 1-min; DERIVED from SIM_DATA_PROFILE. Source: reports/run4/d022_resolution.md.
+- D022 P0 has 0/100 recorded 15-min violations; B2 has 7 steps in 5/100 instances; 1-min AFE short affects P0 22/100 and B2 49/100; CI not reported, SIM_DATA_PROFILE / DERIVED, source `runs/r7_d022_n100/summary.md`. P0 starts: 99 milp_e1 and 1 fifo_screened_ok, no unscreened fallback. Independent protection remains mandatory.
 - Averaging hides peaks; unmet demand affects net energy, so equivalent-service savings are NOT_VERIFIED.
 Visual: dashboard P06.
 Speaker note: Even minute-level data do not represent instantaneous peaks.
@@ -98,3 +95,5 @@ Speaker note: Matching instances alone does not establish equal production outco
 - Assess P minus P0 and Oracle minus P; perfect information is a diagnostic, not a deployable result. Site validation NOT_VERIFIED. Source: reports/final/claims_ledger_mentor.md.
 Visual: dashboard P08.
 Speaker note: Agree acceptance margins with site owners before collection.
+
+Superseded (padded binning): archived B2 -> P0 was 0.160 kWh/instance and 3.66 kW; 10-cell General / ToU billed MD was 15.12 / 12.26 kW; n=100 cell instances / 70 facility-months, SIM_DATA_PROFILE + unsynchronised MEASURED, CI and details: `runs/r7_d022_n100/summary.md`. The correction also changes the P0 planning margin.

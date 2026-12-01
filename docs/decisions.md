@@ -178,3 +178,12 @@ Corrected wording:
 Archived n=100 numbers remain as the 15-min padded record.
 Full re-optimisation with corrected profiles (all 100 seeds) needs Colab and is not done (freeze).
 Boundary: DERIVED from SIM_DATA_PROFILE.
+D022 addendum (lead, 2026-12-01): full n=100 re-run on Colab (`ai_runs/d022_rerun/`, corrected binning + D021 release configuration with
+P0 planning margin 18 kW; summary runs/r7_d022_n100/summary.md) supersedes the archived padded numbers:
+- B2->P0 energy: 0.212 kWh [0.167, 0.255] at 15 min, but -0.047 [-0.205, 0.089] at 1 min, so not established.
+- B2->P0 peak: 3.47 kW [2.81, 4.13] at 15 min and 1.84 kW [1.20, 2.45] at 1 min, robust.
+- B1->P0: 2.88 kWh (15 min) / 2.45 kWh (1 min).
+- P0: 0/100 violations at 15 min, AFE short in 22/100 instances at 1 min (B2: 49/100). 99 milp_e1 starts, 1 fifo_screened_ok, 0 unscreened.
+- P0 tardiness +0.050 h [0.016, 0.090] vs B2.
+- Facility billed MD B2->P0, 10 cells: 8.46 kW General / 3.33 kW ToU (was 15.12 / 12.26).
+- FIN-B 10 cells MV: 1,983 / 886 USD/yr, payback on known CAPEX 2.1 / 4.8 y (was 1.2 / 1.4 y).
