@@ -75,3 +75,11 @@ FIN-B 10 cells 3,482 / 3,071 USD/yr, payback 1.2 / 1.4 y.
 - fin_fac_gen_fx0.24/clustered_summary.csv 7d27f813f1359630
 - fin_fac_tou_fx0.21/clustered_summary.csv f08865dbed299fd2
 - fin_fac_tou_fx0.24/clustered_summary.csv b08b8d4586a025fd
+
+## Lead note: ToU 10 cells (3.33 kW) below ToU 5 cells (4.94 kW)
+Not a significant reversal: the factory-clustered CIs overlap (10 cells [1.48, 5.11], 5 cells [2.76, 6.96]). Per-factory means vary in sign
+(10 cells: Cement_1 -1.66, Steel_2 -0.95 ... Metal_2 +7.65 kW). Mean MD increment B2 / P0: 5 cells 16.1 / 11.2 kW, 10 cells 28.8 / 25.5 kW.
+Mechanism: the n cells are scheduled independently (no central coordination). P0's peak level minimises each cell's own all-hours peak, not
+the coincident aggregate inside the ToU window (Mon-Fri 14-22 h), so the billed-demand gain does not scale with cell count.
+Implication: multi-cell ToU benefit needs coordination of cells against the facility meter (not built). Do not extrapolate per-cell MD gains
+linearly. Boundary: DERIVED from SIM_DATA_PROFILE + unsynchronised MEASURED DS07; source runs/r7_d022_n100/fac_tou_{5,10}cells/facility_md.csv.

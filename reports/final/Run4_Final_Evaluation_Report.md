@@ -253,7 +253,7 @@ DS06 replays measured DS05 cycle shapes with assumed scaling and windows: **SIM_
 | B3 | 99 | 8.55 | 11.60 | Not reported |
 | P0 / P1 / P2 / P3 / P4 / ORACLE | 100 | 8.45 / 8.46 / 8.47 / 8.47 / 8.47 / 8.35 | 11.34 / 11.68 / 11.58 / 11.90 / 11.74 / 10.19 | Not reported |
 B1 -> P0: 2.883 kWh/instance [2.776, 2.989] and 4.144 kW [3.451, 4.835]; B2 -> P0: 0.212 kWh/instance [0.167, 0.255] and 3.473 kW [2.806, 4.128]; paired 95% CI, n=100, SIM_DATA_PROFILE. P0 tardiness is +0.050 h [0.016, 0.090] vs B2; equal production NOT_VERIFIED. Source: `runs/r7_d022_n100/summary.md`. At 1 min B2 -> P0 is -0.047 kWh/instance [-0.205, 0.089] and 1.835 kW [1.204, 2.446], paired 95% CI, n=100, DERIVED from SIM_DATA_PROFILE; energy benefit is not established. Source: `runs/r7_d022_n100/summary.md`.
-Additional matched ladder comparisons: n=100 except B3 n=99, paired 95% CI, SIM_DATA_PROFILE; baseline and raw `MyDrive/semiexpo/ai_runs/v2_flex025_n100.csv` (`reports/ai/ai_exp12_ds06.md`). Positive means lower energy or peak than baseline.
+Historical Run 2 ladder comparisons, retained for interventions outside the D022 re-run: n=100 except B3 n=99, paired 95% CI, SIM_DATA_PROFILE; baseline and raw `MyDrive/semiexpo/ai_runs/v2_flex025_n100.csv` (`reports/ai/ai_exp12_ds06.md`). Positive means lower energy or peak than baseline.
 
 | Baseline -> method | kWh [CI] | peak kW [CI] | wins energy |
 |---|---|---|---|
@@ -300,15 +300,15 @@ DS06 simulated cells are added to unsynchronised measured DS07 facility loads, n
 | B2 -> P0-E1-Peak | ToU | 1.923 [0.700, 3.103] | NOT_REPORTED | 70 |
 | B1p-OPT → P0-E1-Peak | ToU | 1.06 [-0.22, 2.30] | 8/10 | 70 |
 D022 facility estimates use unsynchronised measured DS07 loads; holiday treatment remains NOT_VERIFIED. Source `runs/r7_d022_n100/summary.md`.
-Full factory-clustered comparisons, n=70 facility-months, 10 factories, 95% CI, SIM_DATA_PROFILE + unsynchronised MEASURED; General raw MyDrive/semiexpo/ai_runs/run4/fac_grid (sha256 6e669d46a861fe54), ToU raw `MyDrive/semiexpo/ai_runs/run4/fac_grid_tnb/facility_md.csv`; `reports/run4/facility_billing.md`. Factory ties/losses are not reported and must not be inferred from wins.
+Historical Run 4 comparisons below are retained where D022 has no replacement; the B2 -> P0 row uses `runs/r7_d022_n100/summary.md`. n=70 facility-months, 10 factories, factory-clustered 95% CI, SIM_DATA_PROFILE + unsynchronised MEASURED; General raw MyDrive/semiexpo/ai_runs/run4/fac_grid (sha256 6e669d46a861fe54), ToU raw `MyDrive/semiexpo/ai_runs/run4/fac_grid_tnb/facility_md.csv`; `reports/run4/facility_billing.md`. Factory ties/losses are not reported and must not be inferred from wins.
 
 | Baseline -> method | General kW [CI], factories won | ToU kW [CI], factories won |
 |---|---|---|
 | B1p-OPT -> P0-E1-Peak | 1.86 [0.83, 2.79], 9/10 | 1.06 [-0.22, 2.30], 8/10 |
-| B2 -> P0 | 1.89 [0.73, 3.02], 9/10 | 1.21 [0.41, 2.03], 7/10 |
+| B2 -> P0 | 1.170 [0.414, 1.966], factory wins NOT_REPORTED | 1.923 [0.700, 3.103], factory wins NOT_REPORTED |
 | P0 -> P0-E1-Peak | 0.23 [-0.11, 0.61], 4/10 | 0.52 [0.08, 0.96], 7/10; withdrawn as non-robust |
 | P0-E1-Peak -> ORACLE-E1-Peak | 0.22 [-0.02, 0.48], 7/10 | 0.59 [0.09, 1.03], 7/10; withdrawn as non-robust |
-100-pool results, same n and boundary, raw `ai_runs/run4_rt2/fac_{gen,tou}_1cell_n100`, `reports/run4/facility_billing.md`:
+Historical Run 4 100-pool comparisons without D022 replacements, same n and boundary; B2 -> P0 uses `runs/r7_d022_n100/summary.md`. Historical raw `ai_runs/run4_rt2/fac_{gen,tou}_1cell_n100`, `reports/run4/facility_billing.md`:
 
 | Baseline -> method | General kW [CI]; factories | ToU kW [CI]; factories |
 |---|---|---|
